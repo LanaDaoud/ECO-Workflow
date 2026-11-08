@@ -39,11 +39,11 @@
   }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Aptos","Segoe UI",system-ui,sans-serif;padding:0 16px 48px;}
-.wrap{max-width:1040px;margin:0 auto;}
+body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.55 "Aptos","Segoe UI",system-ui,sans-serif;padding:0 16px 48px;}
+.wrap{max-width:1230px;margin:0 auto;}
 .hero{background:linear-gradient(140deg,#0b2330 0%,#12405c 100%);border-radius:0 0 20px 20px;padding:4px 26px 20px;margin:0 0 22px;color:#fff;}
 header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding:22px 0 4px;}
-h1{font:700 27px/1.15 "Aptos Display","Aptos","Segoe UI",Georgia,serif;margin:0;color:#fff;}
+h1{font:700 24px/1.15 "Aptos Display","Aptos","Segoe UI",Georgia,serif;margin:0;color:#fff;}
 h1 .eyebrow{display:block;font:700 10px "Aptos","Segoe UI Variable","Segoe UI",system-ui,sans-serif;letter-spacing:.22em;color:var(--cta);margin-bottom:6px;}
 .brand{display:flex;align-items:center;gap:14px;}
 .brand .logochip{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25);}
@@ -78,11 +78,11 @@ nav.tabs button[aria-selected="true"]{background:var(--tabsel-bg);border-color:v
 .card .tip{position:absolute;left:8px;right:8px;top:calc(100% - 8px);z-index:30;background:var(--sidebg);color:#e6eef2;border-radius:9px;padding:11px 13px;font-size:12.5px;line-height:1.5;display:none;box-shadow:0 8px 22px rgba(10,30,42,.35);pointer-events:none;}
 .card .tip b{color:var(--cta);}
 .card:hover .tip,.card:focus-visible .tip{display:block;}
-.card h3{margin:0;font:600 16px "Aptos","Segoe UI Variable","Segoe UI",system-ui,sans-serif;}
+.card h3{margin:0;font:600 14.5px "Aptos","Segoe UI Variable","Segoe UI",system-ui,sans-serif;}
 .card .route{font-size:12.5px;color:var(--muted);}
 .card .route b{color:var(--ink);}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px;}
-.panel h2{margin:0 0 2px;font:700 19px "Aptos Display","Aptos","Segoe UI Variable","Segoe UI",system-ui,sans-serif;}
+.panel h2{margin:0 0 2px;font:700 17px "Aptos Display","Aptos","Segoe UI Variable","Segoe UI",system-ui,sans-serif;}
 .panel h3{margin:0 0 12px;font:700 10.5px "Aptos","Segoe UI Variable","Segoe UI",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--bright);border-bottom:1px solid var(--line);padding-bottom:7px;}
 .panel .meta{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;}
@@ -93,7 +93,7 @@ input,select,textarea{font:14px "Aptos","Segoe UI Variable","Segoe UI",system-ui
   border:1.5px solid var(--inborder);border-radius:7px;padding:9px 11px;width:100%;}
 textarea{min-height:64px;resize:vertical;}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;}
-.items table{border-collapse:collapse;width:100%;min-width:460px;}
+.items table{border-collapse:collapse;width:100%;}
 .items th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:4px 6px;}
 .items td{padding:3px 4px;}
 #custombody .items{border-top:1px solid var(--line);padding-top:14px;}
@@ -136,7 +136,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .kv{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:3px 14px;margin:0;}
 .kv dt{color:var(--muted);}
 .kv dd{margin:0;overflow-wrap:anywhere;}
-.req-body table{border-collapse:collapse;min-width:420px;width:100%;font-size:13px;}
+.req-body table{border-collapse:collapse;width:100%;font-size:12px;}
 .req-body table th{border-bottom:2px solid var(--sidebg);text-align:left;padding:3px 8px 3px 0;color:var(--muted);font-size:11.5px;text-transform:uppercase;}
 .req-body table td{padding:3px 8px 3px 0;border-bottom:1px solid var(--soft);}
 .hist{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--muted);}
@@ -150,9 +150,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .waithint{font-size:12.5px;color:var(--warn);margin-top:10px;font-weight:600;}
 .mailnote{font-size:12.5px;color:var(--muted);margin-top:6px;}
 .tbl{overflow-x:auto;}
-.tbl table{border-collapse:collapse;width:100%;min-width:680px;font-size:13px;}
-.tbl th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px 6px 0;border-bottom:2px solid var(--sidebg);}
-.tbl td{padding:6px 10px 6px 0;border-bottom:1px solid var(--soft);vertical-align:top;}
+.tbl table{border-collapse:collapse;width:100%;font-size:12px;}
+.tbl th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px 6px 0;border-bottom:2px solid var(--sidebg);}
+.tbl td{padding:5px 8px 5px 0;border-bottom:1px solid var(--soft);vertical-align:top;}
 .org,.org ul{list-style:none;margin:0;padding-left:22px;border-left:1px solid var(--line);}
 .org{padding-left:0;border-left:none;}
 .org li{margin:6px 0;}
@@ -178,15 +178,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .side a.extdb:hover{color:#fff;background:var(--sidehover);}
 .side a.extdb .ext{opacity:.6;font-size:11px;}
 .side button[aria-selected="true"]{background:var(--cta);color:var(--cta-ink);}
+.side .navbox{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:7px 6px 8px;margin-top:12px;display:flex;flex-direction:column;gap:2px;}
+.side .navbox h4{margin:0 6px 5px;}
 .main{flex:1;min-width:0;}
 #chooser{display:block;}
 .module{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px 20px;margin-bottom:16px;}
-.module>h2{margin:0 0 14px;font:700 17px "Aptos Display","Aptos","Segoe UI",Georgia,serif;color:var(--navy);padding-bottom:10px;border-bottom:2px solid var(--sidebg);}
+.module>h2{margin:0 0 14px;font:700 15.5px "Aptos Display","Aptos","Segoe UI",Georgia,serif;color:var(--navy);padding-bottom:10px;border-bottom:2px solid var(--sidebg);}
 .module .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
 .module .card{background:var(--bg);}
 .sp{display:flex;justify-content:flex-end;margin-bottom:10px;}
 .sp a{text-decoration:none;}
-.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;min-width:760px;}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;min-width:540px;}
 .calgrid .ch{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:2px 6px;}
 .calgrid .cd{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:84px;padding:5px 6px;font-size:12px;}
 .calgrid .cd.out{opacity:.38;}
@@ -200,6 +202,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .finrow>td{background:var(--bg);padding:12px 14px 14px;}
 .finttl{font:700 11.5px "Aptos","Segoe UI Variable","Segoe UI",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
 .finc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;}
+.finc table{font-size:11.5px;}
+.finc table th{font-size:10px;padding:3px 5px 3px 0;}
+.finc table td{padding:3px 5px 3px 0;}
+.finc table input,.finc table select{font-size:11px!important;padding:2px 3px!important;width:100%!important;min-width:40px;box-sizing:border-box;}
+.finc table input[type="date"]{min-width:92px;max-width:112px;}
+.finc table input[type="number"]{min-width:52px;}
+.finc table td{min-width:0!important;}
+.finc table td:first-child{min-width:96px!important;}
+.finc table input[type="file"]{width:86px!important;min-width:0;}
+.finc table button.btn.small{padding:2px 6px;font-size:10.5px;}
 .panel.projhead{background:var(--sidebg);border-color:var(--sidebg);color:#fff;}
 .panel.projhead h2{color:#fff;}
 .panel.projhead .finh{color:var(--bandtext);}
@@ -235,6 +247,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
   .side{position:static;width:100%;flex-direction:row;flex-wrap:wrap;gap:5px;padding:10px 12px 12px;}
   .side h4{width:100%;margin:10px 2px 3px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);}
   .side h4:first-child{margin-top:0;padding-top:0;border-top:none;}
+  .side .navbox{width:100%;flex-direction:row;flex-wrap:wrap;gap:5px;margin-top:8px;}
+  .side .navbox h4{width:100%;border-top:none;padding-top:0;margin:0 2px 3px;}
   .side button,.side a.extdb{flex:0 1 auto;padding:7px 12px;font-size:12.5px;background:var(--sidehover);border-radius:99px;}
   .side button[aria-selected="true"]{background:var(--cta);color:var(--cta-ink);}
   .panel{padding:14px;}
@@ -305,18 +319,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 
   <div id="app" hidden>
 
-  <nav class="dbbar" id="dbbar" aria-label="Databases and library">
-    <span class="dbcap">Databases</span>
-    <button data-view="projects">Projects</button>
-    <a class="extdb" href="https://ecoconsjo.sharepoint.com/sites/ECOConsultTeam/Database/Forms/AllItems.aspx?id=%2Fsites%2FECOConsultTeam%2FDatabase%2FProposals%20Database%20and%20Forms&viewid=6a8ffebd%2D5397%2D4a54%2Dae43%2D50c690a9f01d" target="_blank" rel="noopener">Proposals <span class="ext">↗</span></a>
-    <button data-view="contacts">Contacts</button>
-    <button data-view="cvs">CVs</button>
-    <button data-view="register">Third party register</button>
-    <span class="dbcap">Library</span>
-    <button data-view="policies">Policies &amp; procedures</button>
-    <button data-view="library">Official papers &amp; certificates</button>
-  </nav>
-
   <div class="layout">
   <aside class="side" id="sidenav">
     <h4>Company</h4>
@@ -326,6 +328,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
     <button data-view="interns">Interns</button>
     <button data-view="help">Help me</button>
     <button data-view="settings" id="tab-settings" hidden>Settings</button>
+    <div class="navbox"><h4>Databases</h4>
+      <button data-view="projects">Projects</button>
+      <a class="extdb" href="https://ecoconsjo.sharepoint.com/sites/ECOConsultTeam/Database/Forms/AllItems.aspx?id=%2Fsites%2FECOConsultTeam%2FDatabase%2FProposals%20Database%20and%20Forms&viewid=6a8ffebd%2D5397%2D4a54%2Dae43%2D50c690a9f01d" target="_blank" rel="noopener">Proposals <span class="ext">↗</span></a>
+      <button data-view="contacts">Contacts</button>
+      <button data-view="cvs">CVs</button>
+      <button data-view="register">Third party register</button>
+      <button data-view="bd" id="nav-bd" hidden>BD &amp; Proposals</button>
+    </div>
+    <div class="navbox"><h4>Library</h4>
+      <button data-view="policies">Policies &amp; procedures</button>
+      <button data-view="library">Official papers &amp; certificates</button>
+    </div>
   </aside>
   <div class="main">
   <nav class="tabs" role="tablist" id="tabs">
@@ -417,12 +431,57 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
       <div class="tbl" id="rg-list"></div></div>
   </section>
 
+  <section id="view-bd" hidden>
+    <div class="panel"><h3>BD &amp; Proposals — opportunity pipeline</h3>
+      <p class="meta">Leads, bids in preparation, submitted proposals and outcomes. Visible to management (F&amp;O, directors, partner) only.</p>
+      <div class="finh" id="bd-tiles" style="margin-bottom:10px"></div>
+      <div class="filters">
+        <select id="bd-f"><option value="">All statuses</option><option>Considering</option><option>Proposal in preparation</option><option>Submitted - pending result</option><option>Won</option><option>Lost</option><option>Cancelled</option><option>Not pursuing</option></select>
+        <input id="bd-q" placeholder="Search the pipeline…">
+        <button class="btn small" id="bd-dl">Export to Excel (CSV)</button>
+      </div>
+      <div class="list" id="bd-list"></div></div>
+    <div class="panel"><h3>Add an opportunity</h3>
+      <div class="fields">
+        <label class="f">Opportunity name<input id="bda-name"></label>
+        <label class="f">Donor / funding source<input id="bda-donor"></label>
+        <label class="f">Country<input id="bda-country"></label>
+        <label class="f">Tender / RFP no.<input id="bda-tender"></label>
+        <label class="f">Type<select id="bda-type"><option>RFP</option><option>Tender</option><option>RFQ</option><option>ToR</option><option>EOI</option><option>Lead</option></select></label>
+        <label class="f">Our role<select id="bda-role"><option>Prime</option><option>Sole applicant</option><option>Partner</option><option>JV lead</option><option>Subcontractor</option><option>TBD</option></select></label>
+        <label class="f">Closing date<input id="bda-close" type="date"></label>
+        <label class="f">Est. ECO share (JOD)<input id="bda-share" type="number"></label>
+        <label class="f full">Brief<textarea id="bda-brief"></textarea></label>
+      </div>
+      <div class="formfoot"><button class="btn primary" id="bda-add">Add to pipeline</button><span class="err" id="bda-err" hidden></span><span class="okmsg" id="bda-ok" hidden>Added.</span></div></div>
+  </section>
+
   <section id="view-myhr" hidden>
     <div id="probnote"></div>
     <div class="panel"><h3>My employment profile</h3><div id="hr-profile"></div></div>
     <div class="panel"><h3>My attendance — punch in / out</h3>
       <p class="meta">Recorded from the ⏱ button in the header, within the office radius. Last 14 days.</p>
       <div class="tbl" id="att-mine"></div></div>
+    <div class="panel"><h3>My timesheet</h3>
+      <p class="meta">Log your hours per project, proposal or general activity — one row per item per day; 8 hours per working day (Friday &amp; Saturday are weekend). When the month is complete, sign &amp; send it to your line manager for approval.</p>
+      <div class="actions" style="margin-top:0">
+        <label class="f" style="flex:0 1 auto;font-size:11.5px">Month<input id="ts-month" type="month" style="width:160px;flex:0 0 auto"></label>
+        <span class="finh" id="ts-totals" style="margin:0"></span>
+      </div>
+      <div class="actions" id="ts-addrow">
+        <input id="ts-date" type="date" style="width:140px" title="Date of the work">
+        <select id="ts-cat" style="width:auto"><option>Project</option><option>Proposal</option><option>General activity</option></select>
+        <select id="ts-item" style="flex:2 1 220px;width:auto"></select>
+        <input id="ts-prop" placeholder="Proposal code — e.g. PR26-12" style="flex:1 1 150px;display:none">
+        <input id="ts-hours" type="number" step="0.5" min="0.5" max="24" placeholder="Hours" style="width:80px">
+        <input id="ts-note" placeholder="Short note — what you did" style="flex:2 1 200px">
+        <button type="button" class="btn small primary" id="ts-add">+ Add</button>
+        <span class="err" id="ts-err" hidden></span>
+      </div>
+      <div class="tbl" id="ts-list"></div>
+      <div id="ts-summary" style="margin-top:10px"></div>
+      <div class="formfoot"><button type="button" class="btn primary" id="ts-send">Sign &amp; send to my line manager</button>
+        <span class="meta" id="ts-sendnote"></span></div></div>
     <div class="panel"><h3>My profile</h3>
       <p class="meta">Keep your personal information current — address, family changes (e.g. a new baby), emergency contact, education, tax exemptions and bank details. Changes are saved to your confidential employee profile and visible only to you and HR. Upload supporting papers (e.g. birth certificate) under <i>Upload a personal document</i> below.</p>
       <div class="fields" id="prof-form"></div>
@@ -590,6 +649,26 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
       <p>Everything ECO runs goes through a <b>request</b>. Open <b>New request</b>, pick the card that matches what you need — an event, transport, procurement, a payment, leave, anything — fill the form and submit. Fields marked * are required, and each leave or cycle shows its own explanation as you pick it.</p>
       <p><b>What happens next:</b> your request goes to your <b>line manager</b> (and for events, procurement and due diligence also to your department director and the F&amp;O Director), then lands with the <b>responsible person</b> who arranges it. You can follow every step live under <b>My requests</b> — the coloured chip tells you exactly where it stands, and the history at the bottom shows who did what and when.</p>
       <p><b>If you are an approver:</b> anything waiting for you appears under <b>Approvals</b> with a number badge. Open it, read, and press Approve &amp; forward or Reject (a short reason is required to reject). If a colleague named you as their <b>deputy</b>, you will also see their approvals while they are away.</p></div>
+
+    <div class="panel"><h3>Project management cycle — phase by phase (PM Manual, March 2025)</h3>
+      <p class="meta">Every ECO project runs through five phases. Each phase lists what must happen and the forms used — the PM templates live on Teams; the items marked <b>portal</b> are done right here.</p>
+
+      <h4 style="margin:12px 0 4px;color:var(--accent)">1 · Initiation</h4>
+      <p>Official contract award received → ECO management authorization → project manager appointed → <b>project registered</b> with the Project Info Sheet (<b>portal:</b> New project — opening form, by Tala / Maysoon, approved by Lana with the ECO code) → file structure set up on the server → stakeholder mapping &amp; engagement plan.<br><span class="meta">Forms: Project Info Sheet · Stakeholder mapping template</span></p>
+
+      <h4 style="margin:12px 0 4px;color:var(--accent)">2 · Planning</h4>
+      <p>Internal planning meetings documented → kick-off meeting with the client → Inception Report (if applicable) → scope of work, tasks &amp; deliverables defined → work breakdown structure → resources aligned with the budget (<b>portal:</b> team &amp; planned LOE on the project page) → Gantt chart / schedule.<br><span class="meta">Forms: Meeting Agenda · Minutes of Meeting · Inception Report · Scope of Work · LOE · Project Budget template</span></p>
+
+      <h4 style="margin:12px 0 4px;color:var(--accent)">3 · Execution</h4>
+      <p>Implement the plan → regular team meetings with minutes → quality assurance on deliverables → progress reports to stakeholders → budgets, invoices &amp; payments tracked (<b>portal:</b> Client invoice request · Payment request with deliverable link or attachment · project page invoicing table) → procurement of services &amp; products (<b>portal:</b> Procurement request · Third-party due diligence · Agreement request) → client relationship managed.<br><span class="meta">Forms: Progress Report · Minutes of Meeting · Presentation &amp; Report templates · Manager''s Guide to Team Oversight</span></p>
+
+      <h4 style="margin:12px 0 4px;color:var(--accent)">4 · Monitoring &amp; Control</h4>
+      <p>Scope changes via the <b>Change Request Form</b> → milestones &amp; schedule tracked (<b>portal:</b> milestones on the project page) → budget reviewed against the Project Info Sheet (<b>portal:</b> tracker details, Lana / Maysoon / Tala) → risks assessed in the <b>Risk Register</b> (<b>portal:</b> Issue / concern — external parties) → performance reviews of team &amp; consultants.<br><span class="meta">Forms: Change Request Form · Milestone Tracker · Risk Register · Deliverable Review</span></p>
+
+      <h4 style="margin:12px 0 4px;color:var(--accent)">5 · Closure</h4>
+      <p>Deliverables approved by the client → Lessons Learnt meeting &amp; form → files finalized and archived → Consultant Evaluation Form for all team members → final invoices &amp; budget reconciled (<b>portal:</b> Client invoice request · project marked completed) → reference certificate &amp; client satisfaction survey (<b>portal:</b> Project completion request, direct to Salma) → <b>Project Closure Form</b> to Finance for review and sign-off.<br><span class="meta">Forms: Lessons Learnt · Consultant Evaluation · Client Satisfaction Survey · Project Closure Form</span></p>
+
+      <p class="meta" style="margin-top:10px">All PM templates (Change Request, Risk Register, Lessons Learnt, Progress Report, Project Info Sheet, SWOT, Gap Analysis and the rest) are on <b>Teams</b> in the PMO templates folder.</p></div>
     <div class="panel"><h3>Good to know</h3>
       <p><b>Timing:</b> requests submitted after <b>4:00 PM</b> or on the weekend count as next-working-day. Each cycle needs reasonable notice — events and travel most of all — so submit early. Truly urgent? Tick <b>🔴 Urgent</b> at the bottom of the form and say why; it jumps to the top of the queue.</p>
       <p><b>Attachments &amp; PDF:</b> every request can carry files — quotes, tickets, receipts, reports — before and after completion, and any request can be exported as a PDF from its detail view.</p>
@@ -851,7 +930,7 @@ const FORMS={
       {k:"description",l:"Describe the problem",t:"textarea",req:1,full:1}]},
   internapp:{prefix:"INT",title:"Internship application",direct:1,
     route:"Direct to <b>HR — Anne Haddad</b> — reviewed against the internship programme eligibility and department capacity; accepted interns are added to the register.",
-    hint:"Tracks: Explorer (high school, up to 4 weeks), Professional (university, up to 6 weeks), Associate (graduate, up to 3 months). High-school applicants need a parent / guardian consent form before starting.",
+    hint:"Tracks: Explorer (high school, up to 4 weeks, not compensated), Professional (university, up to 6 weeks, not compensated), Associate (graduate, up to 3 months, JOD 200/month). High-school applicants need a parent / guardian consent form before starting.",
     fields:[{k:"applicantName",l:"Applicant name",req:1},{k:"dob",l:"Date of birth",t:"date"},
       {k:"track",l:"Track",t:"select",opts:["Explorer (High School)","Professional (University)","Associate (Graduate)"]},
       {k:"school",l:"School / university",req:1},{k:"major",l:"Major"},{k:"gpa",l:"GPA"},
@@ -1000,12 +1079,13 @@ const CYCLES={
 };
 
 /* ====== STATE ====== */
-let me=null, people=[], approles=[], rqfiles=[], tpinv=[], tpsubs=[], cfg={}, attlog=[], eprofiles=[], handlers={}, handlersAll={}, register=[], rows=[], events={}, projects=[], ctts=[], cvlist=[];
+let me=null, people=[], approles=[], rqfiles=[], tpinv=[], tpsubs=[], cfg={}, attlog=[], eprofiles=[], handlers={}, handlersAll={}, register=[], rows=[], events={}, projects=[], ctts=[], cvlist=[], bdopps=[], tsents=[];
 let pcons=[], pmils=[], pteam=[], pfiles=[], ploe=[], pexp=[], pdel=[], libdocs=[], poldocs=[], calitems=[], hrdocs=[], interns=[], idocs=[]; let curProj=null, curIntern=null; let calMonth=new Date();
 let currentForm=null; const openRows=new Set();
 const personOf=id=>people.find(p=>p.id===id)||null;
 const isOps=()=>me&&(me.role==="ops"||me.role==="admin");
 const canTrk=()=>me&&["lana.daoud","tala.zakaria","maysoon.salem"].includes(me.id);
+const canBD=()=>me&&(isOps()||approles.some(a=>a.person_id===me.id&&(String(a.role_key).indexOf("dir:")===0||a.role_key==="partner")));
 const regSlug=n=>String(n||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80);
 const regValid=e=>!!e&&(e.status==="approved"||e.status==="conditions")&&(!e.expires_on||e.expires_on>=todayStr());
 function regLabel(e){
@@ -1168,7 +1248,7 @@ if(TP_TOKEN)tpStart();else supa.auth.getSession().then(({data})=>boot(data.sessi
 
 /* ====== DATA ====== */
 async function loadAll(){
-  const [h,ar,rf,ti,ts,cf,ep,att,r,q,ev,pj,pc,pm,tm,fl,lo,xp,dl,lb,pl,ci,hd,itn,idc,ctq,cvq]=await Promise.all([
+  const [h,ar,rf,ti,ts,cf,ep,att,r,q,ev,pj,pc,pm,tm,fl,lo,xp,dl,lb,pl,ci,hd,itn,idc,ctq,cvq,bdq,tsq]=await Promise.all([
     supa.from("handlers").select("*"),
     supa.from("app_roles").select("*"),
     supa.from("request_files").select("*").order("created_at"),
@@ -1196,6 +1276,8 @@ async function loadAll(){
     supa.from("intern_docs").select("*").order("created_at",{ascending:false}),
     supa.from("contacts").select("*").order("name"),
     supa.from("cvs").select("*").order("person_name"),
+    supa.from("bd_opportunities").select("*").order("closing_date",{ascending:false}),
+    supa.from("timesheet_entries").select("*").order("work_date"),
   ]);
   handlers={}; handlersAll={};
   (h.data||[]).forEach(x=>{handlers[x.form_type]=x.person_id;
@@ -1206,7 +1288,7 @@ async function loadAll(){
   cfg={};(cf.data||[]).forEach(x=>cfg[x.key]=x.value);
   eprofiles=ep.data||[];
   attlog=att.data||[];
-  ctts=ctq.data||[];cvlist=cvq.data||[];
+  ctts=ctq.data||[];cvlist=cvq.data||[];bdopps=(bdq&&bdq.data)||[];tsents=(tsq&&tsq.data)||[];
   renderPunch();
   register=r.data||[]; rows=q.data||[];
   events={}; (ev.data||[]).forEach(e=>{(events[e.request_id]=events[e.request_id]||[]).push(e);});
@@ -1231,7 +1313,7 @@ function switchView(b){
 document.addEventListener("visibilitychange",()=>{
   if(!document.hidden&&me&&Date.now()-lastLoad>60000){lastLoad=Date.now();loadAll();}
 });
-["tabs","sidenav","dbbar"].forEach(id=>$(id).addEventListener("click",e=>{
+["tabs","sidenav"].forEach(id=>$(id).addEventListener("click",e=>{
   const b=e.target.closest("[data-view]"); if(b)switchView(b);
 }));
 $("lib-dl").addEventListener("click",()=>{
@@ -2577,6 +2659,12 @@ document.addEventListener("change",async e=>{
   if(pst){await supa.from("projects").update({status:pst.value}).eq("id",pst.dataset.pstat);await loadAll();return;}
   const ist=e.target.closest("[data-instat]");
   if(ist){await supa.from("interns").update({status:ist.value}).eq("id",ist.dataset.instat);await loadAll();return;}
+  const icy=e.target.closest("[data-icyc]");
+  if(icy){const [id,k]=icy.dataset.icyc.split("|");const it=interns.find(x=>x.id===id);if(!it)return;
+    const cyc={...(it.cycle||{})};cyc[k]=icy.checked;
+    const {error}=await supa.from("interns").update({cycle:cyc}).eq("id",id);
+    if(error){alert("Couldn't save: "+error.message);icy.checked=!icy.checked;}else await loadAll();
+    return;}
   const ien=e.target.closest("[data-iend]");
   if(ien){await supa.from("interns").update({end_date:ien.value||null}).eq("id",ien.dataset.iend);await loadAll();return;}
   const df=e.target.closest("[data-dfu]");
@@ -2703,6 +2791,53 @@ function renderDbForms(){
     +selp("pj-wht","WHT",[["Subject to WHT","Subject to WHT"],["Zero WHT","Zero WHT"]])
     +inp("pj-desc","Description","text",1);
 }
+// ---- timesheet handlers ----
+(function(){
+  const mEl=$("ts-month"),cEl=$("ts-cat");
+  if(!mEl)return;
+  mEl.addEventListener("change",renderTS);
+  cEl.addEventListener("change",tsFillItems);
+  $("ts-item").addEventListener("change",()=>{
+    const v=$("ts-item").value;
+    if($("ts-cat").value==="General activity"&&v==="GEN-OTH")$("ts-note").placeholder="Required: describe the activity";
+    else $("ts-note").placeholder="Notes (optional)";
+  });
+  $("ts-add").addEventListener("click",async()=>{
+    const err=$("ts-err");err.hidden=true;
+    const cat=cEl.value,d=$("ts-date").value,hrs=parseFloat($("ts-hours").value),note=$("ts-note").value.trim();
+    let item="",code="";
+    if(cat==="Project"){code=$("ts-item").value;const p=projects.find(x=>x.code===code);item=p?p.name:"";if(!code){err.textContent="Pick a project.";err.hidden=false;return;}}
+    else if(cat==="Proposal"){code=$("ts-prop").value.trim();item="Proposal "+code;if(!code){err.textContent="Enter the proposal code (e.g. PR-26-012).";err.hidden=false;return;}}
+    else {code=$("ts-item").value;const g=TS_GEN.find(x=>x[0]===code);item=g?g[1]:"";if(!code){err.textContent="Pick a general activity.";err.hidden=false;return;}
+      if(code==="GEN-OTH"&&!note){err.textContent="A short note is required for Other general activity.";err.hidden=false;return;}}
+    if(!d){err.textContent="Pick the date.";err.hidden=false;return;}
+    if(!(hrs>0)){err.textContent="Enter the hours (e.g. 2 or 2.5).";err.hidden=false;return;}
+    const month=d.slice(0,7);
+    if(tsents.some(x=>x.person_id===me.id&&x.month===month&&x.locked)){err.textContent="That month was already signed and sent — it is locked.";err.hidden=false;return;}
+    const {data,error}=await supa.from("timesheet_entries").insert({person_id:me.id,work_date:d,category:cat,item,code,hours:hrs,note:note||null,month}).select().single();
+    if(error){err.textContent=error.message;err.hidden=false;return;}
+    tsents.push(data);$("ts-hours").value="";$("ts-note").value="";
+    if($("ts-month").value!==month)$("ts-month").value=month;
+    renderTS();
+  });
+  $("ts-list").addEventListener("click",async e=>{
+    const b=e.target.closest("[data-tsdel]");if(!b)return;
+    const {error}=await supa.from("timesheet_entries").delete().eq("id",b.dataset.tsdel);
+    if(!error){tsents=tsents.filter(x=>x.id!==b.dataset.tsdel);renderTS();}
+  });
+  $("ts-send").addEventListener("click",async()=>{
+    const m=tsMonth();
+    const mine=tsents.filter(x=>x.person_id===me.id&&x.month===m);
+    if(!mine.length)return;
+    if(!confirm("Sign and send your "+m+" timesheet to your line manager? Entries will be locked."))return;
+    const {error}=await supa.from("timesheet_entries").update({locked:true}).eq("person_id",me.id).eq("month",m);
+    if(error){$("ts-sendnote").textContent=error.message;return;}
+    mine.forEach(x=>x.locked=true);
+    const mgr=people.find(p=>p.id===me.manager_id);
+    try{if(mgr&&mgr.email)await supa.from("email_queue").insert({recipient:mgr.email,subject:"Timesheet "+m+" — "+me.name,body:me.name+" signed and submitted the "+m+" timesheet ("+mine.reduce((t,x)=>t+(+x.hours||0),0)+" hours). Review it in the Workflow Portal: https://lanadaoud.github.io/ECO-Workflow/"});}catch(_){ }
+    renderTS();
+  });
+})();
 $("proj-add").addEventListener("click",async()=>{
   const name=$("pj-name").value.trim();const err=$("proj-err");err.hidden=true;
   if(!name){err.textContent="Project name is required.";err.hidden=false;return;}
@@ -2759,6 +2894,43 @@ $("cv-add").addEventListener("click",async()=>{
   await loadAll();
 });
 $("ct-q").addEventListener("input",renderContacts);
+["bd-f"].forEach(i=>$(i).addEventListener("change",renderBD));
+$("bd-q").addEventListener("input",renderBD);
+document.addEventListener("click",async e=>{
+  const tg=e.target.closest("[data-bdtog]");
+  if(tg&&!e.target.closest("input,select,textarea,button")){
+    const id=tg.dataset.bdtog;bdOpen.has(id)?bdOpen.delete(id):bdOpen.add(id);renderBD();return;}
+  const sv=e.target.closest("[data-bdsave]");
+  if(sv){const id=sv.dataset.bdsave;const patch={updated_at:new Date().toISOString()};
+    document.querySelectorAll(`[data-bdf^="${id}|"]`).forEach(el2=>{
+      const k=el2.dataset.bdf.split("|")[1];
+      patch[k]=el2.value===""?null:el2.value;});
+    if(patch.eco_share_jod!=null)patch.eco_share_jod=+patch.eco_share_jod||null;
+    const {error}=await supa.from("bd_opportunities").update(patch).eq("id",id);
+    if(error){alert("Couldn't save: "+error.message);return;}
+    const ok=document.querySelector(`[data-bdok="${id}"]`);if(ok)ok.hidden=false;
+    await loadAll();return;}
+});
+$("bda-add").addEventListener("click",async()=>{
+  const err=$("bda-err");err.hidden=true;$("bda-ok").hidden=true;
+  const name=$("bda-name").value.trim();
+  if(!name){err.textContent="Enter the opportunity name.";err.hidden=false;return;}
+  const next=1+Math.max(0,...bdopps.map(o=>parseInt((o.ref||"").replace("OP-",""))||0));
+  const {error}=await supa.from("bd_opportunities").insert({
+    ref:"OP-"+String(next).padStart(3,"0"),name,donor:$("bda-donor").value.trim()||null,
+    country:$("bda-country").value.trim()||null,tender_no:$("bda-tender").value.trim()||null,
+    opp_type:$("bda-type").value,our_role:$("bda-role").value,
+    closing_date:$("bda-close").value||null,eco_share_jod:$("bda-share").value||null,
+    brief:$("bda-brief").value.trim()||null,status:"Considering",created_by:me.id});
+  if(error){err.textContent=error.message;err.hidden=false;return;}
+  ["bda-name","bda-donor","bda-country","bda-tender","bda-brief","bda-share"].forEach(i=>$(i).value="");
+  $("bda-ok").hidden=false;setTimeout(()=>$("bda-ok").hidden=true,2000);
+  await loadAll();
+});
+$("bd-dl").addEventListener("click",()=>{
+  dlCsv("ECO-BD-Pipeline.csv",[["Ref","Opportunity","Donor","Country","Tender no.","Type","Sector","Our role","Partners","Status","Closing date","Submission date","Est. value","Est. ECO share (JOD)","Implementation period","Brief","Considerations","Next action"],
+    ...bdopps.map(o=>[o.ref,o.name,o.donor,o.country,o.tender_no,o.opp_type,o.sector,o.our_role,o.partners,o.status,o.closing_date,o.submission_date,o.est_value,o.eco_share_jod,o.implementation_period,o.brief,o.considerations,o.next_action])]);
+});
 ["rg-f","rg-s"].forEach(i=>$(i).addEventListener("change",renderRegister));
 $("rg-q").addEventListener("input",renderRegister);
 $("rga-add").addEventListener("click",async()=>{
@@ -3107,6 +3279,85 @@ function dlCsv(name,rows2){
   const blob=new Blob(["\ufeff"+rows2.map(r2=>r2.map(csvEsc).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
+const TS_GEN=[["GEN-EVT","Events (attending or organising)"],["GEN-WRK","Workshops (attending or organising)"],["GEN-TRN-A","Training (attending)"],["GEN-TRN-D","Training (delivering or facilitating)"],["GEN-MTG","Internal meetings"],["GEN-BD","Business development (not linked to a proposal)"],["GEN-KNW","Knowledge sharing and capacity building"],["GEN-ADM","Administration and reporting"],["GEN-OTH","Other general activity (describe in Notes)"],["LV-ANN","Annual leave"],["LV-SICK","Sick leave"],["LV-HOL","Public holiday"]];
+function tsFillItems(){
+  const cat=$("ts-cat").value,sel=$("ts-item"),pr=$("ts-prop");
+  pr.style.display=cat==="Proposal"?"":"none";
+  sel.style.display=cat==="Proposal"?"none":"";
+  if(cat==="Project"){
+    const mine=projects.filter(p=>p.status==="ongoing"&&(!me.dept||!p.department||p.department===me.dept||me.dept==="Finance & Operations"||me.dept==="Management"));
+    sel.innerHTML='<option value="">— project —</option>'+mine.map(p=>`<option value="${esc(p.code||"")}">${esc(p.code||"")} — ${esc(p.name.slice(0,60))}</option>`).join("");
+  }else if(cat==="General activity"){
+    sel.innerHTML='<option value="">— activity —</option>'+TS_GEN.map(([c,l])=>`<option value="${c}">${c} — ${l}</option>`).join("");
+  }
+}
+function tsMonth(){return $("ts-month").value||new Date().toISOString().slice(0,7);}
+function renderTS(){
+  if(!$("ts-list")||!me)return;
+  if(!$("ts-month").value)$("ts-month").value=new Date().toISOString().slice(0,7);
+  tsFillItems();
+  const m=tsMonth();
+  const mine=tsents.filter(x=>x.person_id===me.id&&x.month===m);
+  const locked=mine.some(x=>x.locked);
+  const tot=mine.reduce((t,x)=>t+(+x.hours||0),0);
+  const [y,mo]=m.split("-").map(Number);
+  const dim=new Date(y,mo,0).getDate();
+  let expected=0;const dayRows=[];
+  for(let d=1;d<=dim;d++){
+    const dt=new Date(y,mo-1,d);const dow=dt.getDay();
+    if(dow===5||dow===6)continue;
+    expected+=8;
+    const ds=m+"-"+String(d).padStart(2,"0");
+    const logged=mine.filter(x=>x.work_date===ds).reduce((t,x)=>t+(+x.hours||0),0);
+    const st=logged===0?["Missing","st-rejected"]:logged<8?["Under","st-pending_manager"]:logged>8?["Over","st-in_review"]:["OK","st-approved"];
+    dayRows.push(`<span class="chip ${st[1]}" title="${ds}: ${logged}h logged">${d} ${["Su","Mo","Tu","We","Th"][dow]} · ${st[0]}</span>`);
+  }
+  $("ts-totals").innerHTML=`<span>Logged: <b>${tot}</b> h</span><span>Expected: <b>${expected}</b> h</span><span>Difference: <b>${tot-expected}</b> h</span>${locked?'<span class="chip st-approved">sent to manager</span>':""}`;
+  $("ts-list").innerHTML=mine.length?`<table><thead><tr><th>Date</th><th>Category</th><th>Item</th><th>Code</th><th>Hours</th><th>Notes</th><th></th></tr></thead><tbody>${
+    mine.map(x=>`<tr><td>${esc(x.work_date)}</td><td>${esc(x.category)}</td><td>${esc(x.item||"")}</td><td>${esc(x.code||"")}</td><td style="text-align:center">${esc(String(x.hours))}</td><td>${esc(x.note||"")}</td>
+      <td>${x.locked?"":`<button type="button" class="btn small danger" data-tsdel="${x.id}">✕</button>`}</td></tr>`).join("")}</tbody></table>`
+    :`<p class="meta">No hours logged for this month yet.</p>`;
+  $("ts-summary").innerHTML=`<b style="font-size:12px">Daily summary — target 8 h per working day</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${dayRows.join("")}</div>`;
+  $("ts-send").disabled=locked||!mine.length;
+  $("ts-sendnote").textContent=locked?"This month was signed and sent — entries are locked.":(mine.length?"Sending locks the month's entries and asks your line manager to approve.":"");
+}
+let bdOpen=new Set();
+function renderBD(){
+  const el=$("bd-list");if(!el)return;
+  const nb=$("nav-bd");if(nb)nb.hidden=!canBD();
+  if(!canBD()){el.innerHTML="";return;}
+  const ACTIVE=["Considering","Proposal in preparation","Submitted - pending result"];
+  const pipeVal=bdopps.filter(o=>ACTIVE.includes(o.status)).reduce((t,o)=>t+(+o.eco_share_jod||0),0);
+  const cnt=st=>bdopps.filter(o=>o.status===st).length;
+  $("bd-tiles").innerHTML=`<span>Active pipeline: <b>${pipeVal.toLocaleString("en-US")} JOD</b></span>
+    <span>Considering: <b>${cnt("Considering")}</b></span><span>In preparation: <b>${cnt("Proposal in preparation")}</b></span>
+    <span>Awaiting result: <b>${cnt("Submitted - pending result")}</b></span><span>Won: <b>${cnt("Won")}</b></span><span>Lost: <b>${cnt("Lost")}</b></span>`;
+  const f=$("bd-f").value,q=($("bd-q").value||"").toLowerCase();
+  const stc={"Considering":"st-in_review","Proposal in preparation":"st-pending_manager","Submitted - pending result":"st-submitted","Won":"st-approved","Lost":"st-rejected","Cancelled":"st-completed","Not pursuing":"st-completed"};
+  const days=o=>{if(!o.closing_date||!ACTIVE.slice(0,2).includes(o.status))return "";
+    const d=Math.round((new Date(o.closing_date).getTime()-Date.now())/86400000);
+    return `<span class="chip ${d<0?"st-rejected":d<=7?"st-pending_manager":"st-chip"}" style="margin-left:6px">${d<0?"closed":d+"d left"}</span>`;};
+  const fil=bdopps.filter(o=>(!f||o.status===f)&&(!q||((o.ref||"")+" "+(o.name||"")+" "+(o.donor||"")+" "+(o.country||"")+" "+(o.sector||"")).toLowerCase().includes(q)));
+  el.innerHTML=fil.map(o=>{
+    const open=bdOpen.has(o.id);
+    const F=(k,l,t)=>`<label class="f"${t==="full"?' style="grid-column:1/-1"':''}>${l}${t==="area"?`<textarea data-bdf="${o.id}|${k}" style="min-height:52px">${esc(o[k]||"")}</textarea>`:t==="date"?`<input type="date" data-bdf="${o.id}|${k}" value="${esc(o[k]||"")}">`:t==="num"?`<input type="number" data-bdf="${o.id}|${k}" value="${esc(o[k]==null?"":o[k])}">`:`<input data-bdf="${o.id}|${k}" value="${esc(o[k]||"")}">`}</label>`;
+    return `<div class="req-row"><div class="req-head" data-bdtog="${o.id}">
+      <span class="ref">${esc(o.ref||"")}</span><span class="ttl">${esc(o.name)}</span>
+      <span class="by">${esc(o.donor||"")}${o.country?" · "+esc(o.country):""}</span>
+      ${o.eco_share_jod?`<span class="by"><b>${(+o.eco_share_jod).toLocaleString("en-US")} JOD</b></span>`:""}
+      <span class="chip ${stc[o.status]||"st-in_review"}">${esc(o.status)}</span>${days(o)}</div>
+      ${open?`<div class="req-body"><div class="fields">
+        <label class="f">Status<select data-bdf="${o.id}|status">${["Considering","Proposal in preparation","Submitted - pending result","Won","Lost","Cancelled","Not pursuing"].map(x=>`<option ${o.status===x?"selected":""}>${x}</option>`).join("")}</select></label>
+        ${F("our_role","Our role")}${F("tender_no","Tender / RFP no.")}${F("partners","Partners")}
+        ${F("closing_date","Closing date","date")}${F("submission_date","Submission date","date")}
+        ${F("est_value","Estimated value (as stated)")}${F("eco_share_jod","Est. ECO share (JOD)","num")}
+        ${F("implementation_period","Implementation period")}${F("sector","Sector")}
+        <label class="f" style="grid-column:1/-1">Brief<textarea data-bdf="${o.id}|brief" style="min-height:52px">${esc(o.brief||"")}</textarea></label>
+        <label class="f" style="grid-column:1/-1">Considerations<textarea data-bdf="${o.id}|considerations" style="min-height:52px">${esc(o.considerations||"")}</textarea></label>
+        <label class="f" style="grid-column:1/-1">Next action<textarea data-bdf="${o.id}|next_action" style="min-height:40px">${esc(o.next_action||"")}</textarea></label>
+      </div><div class="actions"><button type="button" class="btn small primary" data-bdsave="${o.id}">Save</button><span class="okmsg" data-bdok="${o.id}" hidden>Saved.</span></div></div>`:""}</div>`;
+  }).join("")||`<p class="meta">No opportunities match.</p>`;
+}
 function renderDb(){
   renderDbForms();
   const pf=$("proj-f").value,pq=($("proj-q").value||"").toLowerCase();
@@ -3124,6 +3375,8 @@ function renderDb(){
   renderContacts();
   renderCvs();
   renderRegister();
+  try{renderBD();}catch(_){}
+  try{renderTS();}catch(_){}
   renderLib();
   renderPol();
   renderCal();
@@ -3131,7 +3384,19 @@ function renderDb(){
   renderInterns();
   renderProjPage();
 }
-const INTERN_CATS=["Application form","Parent / guardian consent","Offer letter","Confidentiality agreement (NDA)","Code of conduct acknowledgement","IT & asset handover","Weekly timesheet","Weekly learning journal","Mentor weekly review","Mid-term evaluation","Final performance evaluation","Exit interview","Completion checklist","Certificate of completion"];
+const INTERN_CATS=["Internship Application Form","Parent / Guardian Consent (Explorer track)","Internship Offer Letter","Confidentiality Agreement (NDA)","Code of Conduct Acknowledgement","IT & Asset Handover — first day (issue)","IT & Asset Handover — last day (return)","Weekly Learning Journal","Capstone project & final presentation","Final Performance Evaluation (Professional & Associate)","Exit Interview","Internship Completion Checklist","Certificate of Completion"];
+const INT_CYCLE=[["orient","Orientation & onboarding — program intro, Code of Conduct, health & safety"],
+ ["placement","Department placement — supervisor assigned, real tasks"],
+ ["mentor","Mentor assigned — day-to-day guidance, separate from the supervisor"],
+ ["journal","Weekly learning journals kept and reviewed with the mentor"],
+ ["lunchlearn","Lunch & Learn sessions attended"],
+ ["shadow","Supervisor shadow day done"],
+ ["capstone","Capstone project assigned and completed"],
+ ["presentation","Final presentation delivered to supervisor, mentor & team"],
+ ["evaluation","Final Performance Evaluation completed (Professional & Associate)"],
+ ["exit","Exit interview with HR"],
+ ["checklist","Completion checklist verified by HR"],
+ ["certificate","Certificate of Completion issued"]];
 const PROF_FIELDS=[["birthdate","Birthdate","date"],["personal_email","Personal email","email"],["mobile","Mobile phone"],["address","Address"],
  ["marital","Marital status","select",["","Single","Married","Divorced","Widowed"]],["national_no","National number"],
  ["poc_name","Emergency contact — name"],["poc_phone","Emergency contact — phone"],
@@ -3254,6 +3519,11 @@ function renderInternPage(){
       <span>${esc(i.start_date||"—")} → ${isOps()?`<input type="date" data-iend="${i.id}" value="${esc(i.end_date||"")}" title="End of term — fills the intern's ending date" style="width:140px;padding:3px 5px;font-size:12px">`:esc(i.end_date||"—")}</span>
       ${isOps()?`<select data-instat="${i.id}" style="width:auto;padding:3px 6px;font-size:12px">${["applied","accepted","active","completed","exited"].map(x=>`<option ${i.status===x?"selected":""}>${x}</option>`).join("")}</select>`:""}</div>
     <div class="meta" style="color:var(--bandtext)">${esc(i.school||"")}${i.email?" · "+esc(i.email):""}</div></div>
+  <div class="panel"><h3>Program cycle — ${(()=>{const c=i.cycle||{};return INT_CYCLE.filter(([k])=>c[k]).length;})()}/${INT_CYCLE.length} done</h3>
+    <p class="meta">The full internship cycle per the Internship Framework v2.0 — HR, the mentor or the supervisor tick each stage as it happens.</p>
+    <div>${INT_CYCLE.map(([k,l])=>{const c=i.cycle||{};return `<label class="f" style="flex-direction:row;align-items:flex-start;gap:8px;margin:5px 0;font-weight:400">
+      <input type="checkbox" data-icyc="${i.id}|${k}" ${c[k]?"checked":""} ${canUp?"":"disabled"} style="width:auto;margin-top:3px">
+      <span>${l}${c[k]?` <span class="chip st-approved">done</span>`:""}</span></label>`;}).join("")}</div></div>
   <div class="panel"><h3>Internship file</h3>
     <div class="itemswrap"><table><thead><tr><th>Document</th><th>Period</th><th>File</th><th>Added by</th>${isOps()?"<th></th>":""}</tr></thead><tbody>${
       docs.map(d=>`<tr><td>${esc(d.category)}</td><td>${esc(d.period||"")}</td>
