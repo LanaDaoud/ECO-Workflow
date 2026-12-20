@@ -2113,9 +2113,13 @@ function renderHome(){
       <p style="color:var(--ink);font-size:13.5px">${esc(n.title)}${n.body?" — "+esc(n.body):""}</p></div>`).join("")
     :'<p class="meta">No announcements yet.</p>';
   // my projects
-  const mineP=projects.filter(p=>p.status==="ongoing"&&(p.pm_id===me.id||pteam.some(t=>t.project_id===p.id&&t.person_id===me.id)));
-  $("myproj-list").innerHTML=mineP.length?mineP.slice(0,8).map(p=>`<div class="homerow" data-goview="projects"><b>${esc(p.code||"")} — ${esc(p.name.slice(0,48))}</b><span class="chip st-approved">${esc(p.status)}</span></div>`).join("")
-    :'<p class="meta">No ongoing projects where you are PM or team member.</p>';
+  const ongP=projects.filter(p=>p.status==="ongoing");
+  const ownP=ongP.filter(p=>myProject(p));
+  const deptP=(typeof visibleProject==="function")?ongP.filter(p=>!myProject(p)&&visibleProject(p)):[];
+  const showP=[...ownP,...deptP];
+  $("myproj-list").innerHTML=(showP.length?showP.slice(0,8).map(p=>`<div class="homerow" data-goview="projects"><b>${esc(p.code||"")} — ${esc(p.name.slice(0,48))}</b><span class="chip st-approved">${esc(p.status)}</span></div>`).join("")
+    :'<p class="meta">No ongoing projects visible to you yet.</p>')
+    +(showP.length>8?`<p class="meta" style="margin:6px 0 0"><a data-goview="projects" style="cursor:pointer;color:var(--accent)">+ ${showP.length-8} more — open the projects database</a></p>`:"");
   // my proposals — all staff: own department (F&A / HR / Management see all)
   $("myprop-panel").hidden=false;
   {
