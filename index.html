@@ -276,7 +276,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .homerow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--soft);font-size:12.5px;align-items:baseline;cursor:pointer;}
 .homerow:first-child{border-top:none;}
 .homerow b{font-size:12.5px;color:var(--ink);font-weight:600;}
-:root{--fresh:#7CB342;}
+:root{--fresh:#ED7D31;}
 #dash-mods{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin:0 0 14px;}
 #dash-mods button{appearance:none;border:1px solid var(--line);border-bottom:3px solid transparent;background:var(--panel);cursor:pointer;padding:0;text-align:center;font:400 12px "Aptos","Segoe UI",system-ui,sans-serif;transition:border-color .15s,transform .12s;display:flex;flex-direction:column;}
 #dash-mods button:hover{border-bottom-color:var(--fresh);transform:translateY(-2px);}
@@ -479,7 +479,7 @@ button,.btn,nav.tabs button,.dbbar button,.dbbar a.extdb,.side button,.side a.ex
       <button type="button" data-gomod="procurement"><span class="mh" style="background:#082332;color:#FBFDFD"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 7px"><path fill-rule="evenodd" d="M2 2h3.6l.9 3H22l-2.6 9.5H8.2L6 6.5 5 4H2V2zm7.5 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm10 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg>Procurement &amp; third party</span><span class="mb">PR / TOR · due diligence · agreements</span></button>
       <button type="button" data-gomod="admin"><span class="mh" style="background:#8FC2D1;color:#082332"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 7px"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4V2zM4 9v11h16V9H4zm3 3h3v3H7v-3z"/></svg>Admin &amp; logistics</span><span class="mb">Events · transport · everyday requests</span></button>
       <button type="button" data-gomod="hr"><span class="mh" style="background:#0B2A3C;color:#FBFDFD"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 7px"><path fill-rule="evenodd" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7.5 .5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a7 7 0 0 1 14 0v1H2v-1zm16 1a9 9 0 0 0-2.5-6.2A5.5 5.5 0 0 1 22 20v1h-4z"/></svg>HR &amp; recruitment</span><span class="mb">Leave · timesheet · onboarding · interns</span></button>
-      <button type="button" data-gomod="communications"><span class="mh" style="background:#7CB342;color:#082332"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 7px"><path fill-rule="evenodd" d="M20 3v14l-6-3H7a2 2 0 0 1-2-2v-1H3V9h2V8a2 2 0 0 1 2-2h7l6-3zM6.5 18h3l1 4h-3l-1-4z"/></svg>Communications</span><span class="mb">Marketing material · newsletters · factsheets</span></button>
+      <button type="button" data-gomod="communications"><span class="mh" style="background:#ED7D31;color:#082332"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 7px"><path fill-rule="evenodd" d="M20 3v14l-6-3H7a2 2 0 0 1-2-2v-1H3V9h2V8a2 2 0 0 1 2-2h7l6-3zM6.5 18h3l1 4h-3l-1-4z"/></svg>Communications</span><span class="mb">Marketing material · newsletters · factsheets</span></button>
     </div>
     <div id="refband">
       <b><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><path fill-rule="evenodd" d="M12 2c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zm8 5.5V12c0 1.7-3.6 3-8 3s-8-1.3-8-3V7.5C5.7 8.9 8.9 9.5 12 9.5s6.3-.6 8-2zm0 6.5v5c0 1.7-3.6 3-8 3s-8-1.3-8-3v-5c1.7 1.4 4.9 2 8 2s6.3-.6 8-2z"/></svg>Databases</b>
@@ -1069,7 +1069,7 @@ const FORMS={
   transport:{prefix:"TRN",title:"Transportation request",direct:1,
     route:"Direct to <b>reception (Maryam / Anne)</b>, then <b>operations (Nelly / Karmel)</b> arrange it — no line-manager approval. Vehicle, driver or transport arrangements within Jordan — field visits, site trips, errands and staff movements.",
     hint:"Within Jordan only (city or governorates). Paste the Google Maps link of the destination so the driver finds it exactly.",
-    fields:[{k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","ECOLOGY","Finance & Admin","HR & Compliance","Communications","Management","Company (general)"],req:1},
+    fields:[{k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","Finance & Admin","HR & Compliance","Communications","Management","Company (general)"],req:1},
       {k:"purpose",l:"Purpose of the trip",req:1},
       {k:"charge",l:"Charged to",t:"select",opts:["Project","Cost centre"],req:1},
       {k:"projectCode",l:"Project",t:"projectsel",req:1,showIf:{k:"charge",v:["Project"]}},
@@ -1197,7 +1197,7 @@ const FORMS={
       {k:"docFor",l:"This production is for",t:"select",opts:["Project","Proposal","General"],req:1},
       {k:"projectCode",l:"Project",t:"projectsel",req:1,showIf:{k:"docFor",v:["Project"]}},
       {k:"proposalCode",l:"Proposal code (e.g. PR26-xx)",req:1,showIf:{k:"docFor",v:["Proposal"]}},
-      {k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","ECOLOGY","Finance & Admin","HR & Compliance","Communications","Management"],req:1,showIf:{k:"docFor",v:["General"]}},
+      {k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","Finance & Admin","HR & Compliance","Communications","Management"],req:1,showIf:{k:"docFor",v:["General"]}},
       {k:"docName",l:"Document / report name",req:1},
       {k:"services",l:"What is needed — tick in the notes or list: sign · stamp · label · envelope · CD · binding · printing",full:1},
       {k:"copies",l:"Number of copies",t:"number"},
@@ -1361,7 +1361,7 @@ const FORMS={
     hint:"Attach the job description / TOR for the position. The recruitment tracker appears on the request once the position is approved — HR tick each stage, and the hire closes with the On Board form and an Onboarding request.",
     fields:[
       {k:"positionTitle",l:"Position title",req:1},
-      {k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","ECOLOGY","Finance & Admin","HR & Compliance","Communications","Management"],req:1},
+      {k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","Finance & Admin","HR & Compliance","Communications","Management"],req:1},
       {k:"vacType",l:"Type",t:"select",opts:["New position","Replacement","Temporary / project-based","Internship to hire"],req:1},
       {k:"replacementFor",l:"Replacement for (name)",showIf:{k:"vacType",v:["Replacement"]}},
       {k:"contractType",l:"Contract",t:"select",opts:["Full time","Part time","Fixed term","Consultant"]},
@@ -1388,7 +1388,7 @@ const FORMS={
       {k:"kind",l:"Type",t:"select",opts:["Onboarding — new joiner","Offboarding — leaver"],req:1},
       {k:"empName",l:"Employee name",req:1},
       {k:"position",l:"Position / title"},
-      {k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","ECOLOGY","Finance & Admin","HR & Compliance","Communications","Management"]},
+      {k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","Finance & Admin","HR & Compliance","Communications","Management"]},
       {k:"effDate",l:"Start date / last working day",t:"date",req:1},
       {k:"notes",l:"Notes — anything the owners should know",t:"textarea",full:1}]},
   gonogo:{prefix:"GNG",title:"Go / No-Go assessment — opportunity screening (live)",
@@ -1466,7 +1466,7 @@ const GROUPS=[
   ["Communications",["commsrequest"]],
 ];
 const STATUS={pending_manager:"Awaiting approval",submitted:"Submitted",in_review:"In review",approved:"Approved",completed:"Completed",rejected:"Rejected"};
-const DIRECTORS={"Environmental & Social (E&S) Advisory":"ibrahim.masri","Economic Growth & Climate":"sally.kafaween","ESG Advisory":"jude.dahdal","ECOLOGY":"haithem.ali","Finance & Admin":"lana.daoud","HR & Compliance":"natalie.batshoun","Management":"lana.daoud"};
+const DIRECTORS={"Environmental & Social (E&S) Advisory":"ibrahim.masri","Economic Growth & Climate":"sally.kafaween","ESG Advisory":"jude.dahdal","Finance & Admin":"lana.daoud","HR & Compliance":"natalie.batshoun","Management":"lana.daoud"};
 const FO_MANAGER="maysoon.salem", FO_DIRECTOR="lana.daoud";
 const roleOf=(k,fb)=>{const x=approles.find(a=>a.role_key===k);return (x&&x.person_id)||fb||null;};
 const foManager=()=>roleOf("fo_manager",FO_MANAGER), foDirector=()=>roleOf("fo_director",FO_DIRECTOR);
@@ -1665,7 +1665,7 @@ $("si-link").addEventListener("click",async e=>{
   const pid=$("si-name").value;
   if(!pid){$("si-msg").textContent="Pick your department and name first.";return;}
   const {data:em}=await supa.rpc("auth_email",{pid});
-  const {error}=await supa.auth.resetPasswordForEmail(em||pid+"@ecoconsult.jo",{redirectTo:location.origin+location.pathname});
+  const {error}=await supa.auth.resetPasswordForEmail(em||pid+"@ecoconsult.com",{redirectTo:location.origin+location.pathname});
   $("si-msg").textContent=error?("Couldn't send the link: "+error.message):"Check your inbox — the email contains a link that signs you in and asks for a new password.";
 });
 $("signout").addEventListener("click",async()=>{await supa.auth.signOut();location.reload();});
@@ -2548,7 +2548,7 @@ function initEvt(){
   $("custombody").innerHTML=
     sect("req","Request",
       Lsel("e_type","Request type",["ARRANGEMENT — Organize an Event","PARTICIPATION — Attend an Event","DELIVERY_PICKUP — Deliver / Collect Items"],1)+
-      Lsel("e_dept","Department",["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","ECOLOGY","Finance & Admin","HR & Compliance","Communications","Management","Company — general activity"],1)+
+      Lsel("e_dept","Department",["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","Finance & Admin","HR & Compliance","Communications","Management","Company — general activity"],1)+
       Lsel("e_scope","Location category",["CITY — In city (Amman)","GOVERNORATE — Outside city, within Jordan","ABROAD — Abroad"],1)+
       Lsel("e_charge","Charge to",["Project","Cost centre"],1)+
       L("e_project","Project *",`<select id="e_project"><option value=""></option>${projOptions().map(p=>`<option>${esc(p)}</option>`).join("")}</select>`)+
@@ -4279,10 +4279,10 @@ function ganttHtml(p){
   const months=[];{let d=new Date(t0);d=new Date(d.getFullYear(),d.getMonth(),1);
     while(d.getTime()<t1){months.push({x:pct(d.getTime()),l:d.toLocaleDateString("en-GB",{month:"short",year:months.length?undefined:"2-digit"})});d=new Date(d.getFullYear(),d.getMonth()+1,1);}}
   const now=Date.now();
-  const STC={paid:"#7CB342",invoiced:"#009EB9",planned:"#8FC2D1"};
+  const STC={paid:"#ED7D31",invoiced:"#009EB9",planned:"#8FC2D1"};
   const bar=p.start_date&&p.end_date?`<div style="position:absolute;left:${pct(new Date(p.start_date).getTime())}%;width:${Math.max(2,pct(new Date(p.end_date).getTime())-pct(new Date(p.start_date).getTime()))}%;top:4px;height:12px;background:linear-gradient(90deg,#0F4563,#009EB9);border-radius:6px"></div>`:"";
   return `<div class="panel"><h3>Schedule — live Gantt</h3>
-    <p class="meta" style="margin-top:0">Drawn automatically from the project dates and the milestones below — nothing extra to fill. <span style="color:#7CB342;font-weight:600">●</span> paid · <span style="color:#009EB9;font-weight:600">●</span> invoiced · <span style="color:#8FC2D1;font-weight:600">●</span> planned</p>
+    <p class="meta" style="margin-top:0">Drawn automatically from the project dates and the milestones below — nothing extra to fill. <span style="color:#ED7D31;font-weight:600">●</span> paid · <span style="color:#009EB9;font-weight:600">●</span> invoiced · <span style="color:#8FC2D1;font-weight:600">●</span> planned</p>
     <div style="position:relative;margin:4px 0 0 0;padding:0 0 4px 0">
       <div style="position:relative;height:16px;border-bottom:1px solid var(--line)">
         ${months.map(m2=>`<span style="position:absolute;left:${m2.x}%;font-size:10px;color:var(--muted);transform:translateX(-50%)">${m2.l}</span>`).join("")}
