@@ -1630,6 +1630,9 @@ const personOf=id=>people.find(p=>p.id===id)||null;
 const isOps=()=>me&&(me.role==="ops"||me.role==="admin");
 const canTrk=()=>me&&["lana.daoud","tala.zakaria","maysoon.salem"].includes(me.id);
 const canBD=()=>me&&(isOps()||approles.some(a=>a.person_id===me.id&&(String(a.role_key).indexOf("dir:")===0||a.role_key==="partner")));
+const BD_DEPT_ALIAS={"Project Sustainability & E&S Risk":"Environmental & Social (E&S) Advisory","Economic Sustainability & Climate":"Economic Growth & Climate","Institutional Sustainability & Climate Transition":"ESG Advisory"};
+const seeAllBD=()=>me&&(canBD()||["Finance & Admin","HR & Compliance","Management"].includes(me.dept));
+const visibleOpp=o=>seeAllBD()||(me&&(BD_DEPT_ALIAS[o.department]||o.department||"")===me.dept);
 const regSlug=n=>String(n||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80);
 const regValid=e=>!!e&&(e.status==="approved"||e.status==="conditions")&&(!e.expires_on||e.expires_on>=todayStr());
 function regLabel(e){
@@ -2060,7 +2063,7 @@ document.addEventListener("click",e=>{
       ch.insertAdjacentHTML("afterbegin",`<div class="modfilter" style="grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-bottom:2px">
         <b style="font-size:16px">${LABEL}</b>
         ${mod==="projects"?`<button type="button" class="btn small" data-goview="projects" style="border-color:var(--fresh)">My projects — open the database</button>`:""}
-        ${mod==="proposals"?(typeof canBD==="function"&&canBD()?`<button type="button" class="btn small" data-goview="bd" style="border-color:var(--fresh)">BD pipeline — open the tracker</button>`:`<a class="btn small" href="${PROPOSALS_URL}" target="_blank" rel="noopener" style="border-color:var(--fresh)">Proposals database ↗</a>`):""}
+        ${mod==="proposals"?`<button type="button" class="btn small" data-goview="bd" style="border-color:var(--fresh)">BD pipeline — open the tracker</button>`:""}
         ${mod==="hr"?`<button type="button" class="btn small" data-goview="myhr" style="border-color:var(--fresh)">My HR — profile, attendance &amp; documents</button>`:""}
         <button type="button" class="btn small" data-modall>Show all forms</button></div>`);
       ch.querySelectorAll(".module").forEach(m=>{
@@ -2113,16 +2116,15 @@ function renderHome(){
   const mineP=projects.filter(p=>p.status==="ongoing"&&(p.pm_id===me.id||pteam.some(t=>t.project_id===p.id&&t.person_id===me.id)));
   $("myproj-list").innerHTML=mineP.length?mineP.slice(0,8).map(p=>`<div class="homerow" data-goview="projects"><b>${esc(p.code||"")} — ${esc(p.name.slice(0,48))}</b><span class="chip st-approved">${esc(p.status)}</span></div>`).join("")
     :'<p class="meta">No ongoing projects where you are PM or team member.</p>';
-  // my proposals (BD pipeline, management only)
-  const can=typeof canBD==="function"&&canBD();
-  $("myprop-panel").hidden=!can;
-  if(can){
+  // my proposals — all staff: own department (F&A / HR / Management see all)
+  $("myprop-panel").hidden=false;
+  {
     const ACT=["Considering the opportunity","Go / No-Go","In preparation","Review & Pricing","Submission"];
-    const act=bdopps.filter(o=>ACT.includes(o.status));
+    const act=bdopps.filter(o=>ACT.includes(o.status)&&(typeof visibleOpp!=="function"||visibleOpp(o)));
     $("myprop-list").innerHTML=act.length?act.slice(0,8).map(o=>`<div class="homerow" data-goview="bd"><b>${esc(o.name.slice(0,48))}</b><span class="chip st-in_review">${esc(o.status)}</span></div>`).join("")
       :'<p class="meta">No active proposals in the pipeline.</p>';
   }
-  const bb=$("band-bd");if(bb)bb.hidden=!(typeof canBD==="function"&&canBD());
+  const bb=$("band-bd");if(bb)bb.hidden=!me;
   // feedback
   $("fb-recv").hidden=!isOps();
   if(isOps())$("fb-list").innerHTML=fbitems.length?fbitems.slice(0,10).map(f=>`<div class="newsitem"><h4 style="font-weight:400"><span class="nd">${esc((f.created_at||"").slice(0,10))} · ${esc((personOf(f.person_id)||{}).name||"")}</span><button type="button" class="btn small danger" data-fbdel="${f.id}" style="margin-left:auto">✕</button></h4><p style="color:var(--ink);font-size:13.5px">${esc(f.body)}</p></div>`).join(""):'<p class="meta">No feedback yet.</p>';
@@ -4604,7 +4606,7 @@ function renderProjPage(){
   const pm=$("projmain"),pg=$("projpage");
   if(!pm||!pg)return;
   let p=curProj?projects.find(x=>x.id===curProj):null;
-  if(p&&!seeAllProjects()&&!myProject(p)){p=null;curProj=null;}
+  if(p&&!visibleProject(p)){p=null;curProj=null;}
   pm.hidden=!!p; pg.hidden=!p;
   if(!p){pg.innerHTML="";return;}
   const team=pteam.filter(t=>t.project_id===p.id);
@@ -4854,11 +4856,14 @@ document.addEventListener("click",async e=>{
 let bdOpen=new Set();
 function renderBD(){
   const el=$("bd-list");if(!el)return;
-  const nb=$("nav-bd");if(nb)nb.hidden=!canBD();
-  if(!canBD()){el.innerHTML="";return;}
+  const nb=$("nav-bd");if(nb)nb.hidden=!me;
+  if(!me){el.innerHTML="";return;}
+  const ed=canBD();
+  const vops=seeAllBD()?bdopps:bdopps.filter(visibleOpp);
+  const dl=$("bd-dl");if(dl)dl.hidden=!seeAllBD();
   const ACTIVE=["Considering the opportunity","Go / No-Go","In preparation","Review & Pricing","Submission"];
-  const pipeVal=bdopps.filter(o=>ACTIVE.includes(o.status)).reduce((t,o)=>t+(+o.eco_share_jod||0),0);
-  const cnt=st=>bdopps.filter(o=>o.status===st).length;
+  const pipeVal=vops.filter(o=>ACTIVE.includes(o.status)).reduce((t,o)=>t+(+o.eco_share_jod||0),0);
+  const cnt=st=>vops.filter(o=>o.status===st).length;
   $("bd-tiles").innerHTML=`<span>Active pipeline: <b>${pipeVal.toLocaleString("en-US")} JOD</b></span>
     <span>Considering: <b>${cnt("Considering the opportunity")}</b></span><span>Go / No-Go: <b>${cnt("Go / No-Go")}</b></span><span>In preparation: <b>${cnt("In preparation")}</b></span>
     <span>Review &amp; Pricing: <b>${cnt("Review & Pricing")}</b></span><span>Submitted: <b>${cnt("Submission")}</b></span><span>Won: <b>${cnt("Won")}</b></span><span>Lost: <b>${cnt("Lost")}</b></span>`;
@@ -4867,17 +4872,17 @@ function renderBD(){
   const days=o=>{if(!o.closing_date||!ACTIVE.slice(0,4).includes(o.status))return "";
     const d=Math.round((new Date(o.closing_date).getTime()-Date.now())/86400000);
     return `<span class="chip ${d<0?"st-rejected":d<=7?"st-pending_manager":"st-chip"}" style="margin-left:6px">${d<0?"closed":d+"d left"}</span>`;};
-  const fil=bdopps.filter(o=>(!f||o.status===f)&&(!q||((o.ref||"")+" "+(o.name||"")+" "+(o.donor||"")+" "+(o.country||"")+" "+(o.sector||"")).toLowerCase().includes(q)));
+  const fil=vops.filter(o=>(!f||o.status===f)&&(!q||((o.ref||"")+" "+(o.name||"")+" "+(o.donor||"")+" "+(o.country||"")+" "+(o.sector||"")).toLowerCase().includes(q)));
   el.innerHTML=fil.map(o=>{
     const open=bdOpen.has(o.id);
-    const F=(k,l,t)=>`<label class="f"${t==="full"?' style="grid-column:1/-1"':''}>${l}${t==="area"?`<textarea data-bdf="${o.id}|${k}" style="min-height:52px">${esc(o[k]||"")}</textarea>`:t==="date"?`<input type="date" data-bdf="${o.id}|${k}" value="${esc(o[k]||"")}">`:t==="num"?`<input type="number" data-bdf="${o.id}|${k}" value="${esc(o[k]==null?"":o[k])}">`:`<input data-bdf="${o.id}|${k}" value="${esc(o[k]||"")}">`}</label>`;
+    const dis=ed?"":" disabled";const F=(k,l,t)=>`<label class="f"${t==="full"?' style="grid-column:1/-1"':''}>${l}${t==="area"?`<textarea data-bdf="${o.id}|${k}"${dis} style="min-height:52px">${esc(o[k]||"")}</textarea>`:t==="date"?`<input type="date" data-bdf="${o.id}|${k}"${dis} value="${esc(o[k]||"")}">`:t==="num"?`<input type="number" data-bdf="${o.id}|${k}"${dis} value="${esc(o[k]==null?"":o[k])}">`:`<input data-bdf="${o.id}|${k}"${dis} value="${esc(o[k]||"")}">`}</label>`;
     return `<div class="req-row"><div class="req-head" data-bdtog="${o.id}">
       <span class="ref">${esc(o.ref||"")}</span><span class="ttl">${esc(o.name)}</span>
       <span class="by">${esc(o.donor||"")}${o.country?" · "+esc(o.country):""}</span>
       ${o.eco_share_jod?`<span class="by"><b>${(+o.eco_share_jod).toLocaleString("en-US")} JOD</b></span>`:""}
       <span class="chip ${stc[o.status]||"st-in_review"}">${esc(o.status)}</span>${days(o)}</div>
       ${open?`<div class="req-body"><div class="fields">
-        <label class="f">Status<select data-bdf="${o.id}|status">${["Considering the opportunity","Go / No-Go","In preparation","Review & Pricing","Submission","Won","Lost","Cancelled","Not pursuing"].map(x=>`<option ${o.status===x?"selected":""}>${x}</option>`).join("")}</select></label>
+        <label class="f">Status<select data-bdf="${o.id}|status"${dis}>${["Considering the opportunity","Go / No-Go","In preparation","Review & Pricing","Submission","Won","Lost","Cancelled","Not pursuing"].map(x=>`<option ${o.status===x?"selected":""}>${x}</option>`).join("")}</select></label>
         ${F("our_role","Our role")}${F("tender_no","Tender / RFP no.")}${F("partners","Partners")}
         ${F("closing_date","Closing date","date")}${F("submission_date","Submission date","date")}
         ${F("est_value","Estimated value (as stated)")}${F("eco_share_jod","Est. EcoConsult share (JOD)","num")}
@@ -4889,12 +4894,15 @@ function renderBD(){
   }).join("")||`<p class="meta">No opportunities match.</p>`;
 }
 const myProject=p=>me&&(p.pm_id===me.id||pteam.some(t=>t.project_id===p.id&&t.person_id===me.id));
-const seeAllProjects=()=>canTrk()||isOps();
+const SEE_ALL_DEPTS=["Finance & Admin","HR & Compliance","Management"];
+const seeAllProjects=()=>canTrk()||isOps()||(me&&SEE_ALL_DEPTS.includes(me.dept));
+const deptProject=p=>me&&p.department&&p.department===me.dept;
+const visibleProject=p=>seeAllProjects()||myProject(p)||deptProject(p);
 function renderDb(){
   renderDbForms();
   const pf=$("proj-f").value,pq=($("proj-q").value||"").toLowerCase();
   const DEPTS=["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","Management"];
-  const vis=seeAllProjects()?projects:projects.filter(myProject);
+  const vis=seeAllProjects()?projects:projects.filter(visibleProject);
   const fil=vis.filter(p=>(!pf||p.status===pf)&&(!pq||(p.name+" "+(p.client||"")+" "+(p.code||"")+" "+(p.department||"")).toLowerCase().includes(pq)));
   const groups=[...DEPTS.filter(d=>fil.some(p=>p.department===d)).map(d=>[d,fil.filter(p=>p.department===d)]),
     ...(fil.some(p=>!p.department||!DEPTS.includes(p.department))?[["Department not assigned",fil.filter(p=>!p.department||!DEPTS.includes(p.department))]]:[])];
