@@ -464,7 +464,7 @@ button,.btn,nav.tabs button,.dbbar button,.dbbar a.extdb,.side button,.side a.ex
   <div class="main">
   <nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-view="home" class="homebtn">⌂ Home</button>
-    <button role="tab" data-view="new" aria-selected="true">New request</button>
+    <button role="tab" data-view="new" aria-selected="true">Submit a form</button>
     <button role="tab" data-view="mine">My requests<span class="badge" id="n-mine" hidden></span></button>
     <button role="tab" data-view="appr" id="tab-appr" hidden>Approvals<span class="badge" id="n-appr" hidden></span></button>
     <button role="tab" data-view="queue">Team queue<span class="badge" id="n-queue" hidden></span></button>
@@ -532,14 +532,14 @@ button,.btn,nav.tabs button,.dbbar button,.dbbar a.extdb,.side button,.side a.ex
       </div>
     </div>
     <div id="dash-quick">
-      <button data-goview="myhr" data-scrollts="1" style="border-color:var(--teal,#009EB9);color:var(--accent);font-weight:700">⏱ My timesheet</button><button data-goform="leave">🏖 Request leave</button><button data-goform="meetingroom">🏠 Book a room</button><button data-goform="transport">🚗 Transport</button><button data-goform="itissue">🖥 IT issue</button><button data-goview="calendar">Calendar</button><button data-goview="staff">Staff</button><button data-goview="interns">Interns</button><button data-goview="help">Help me</button><button data-goview="settings" id="dash-settings" hidden>Settings</button>
+      <button data-goview="myhr" data-scrollts="1" style="border-color:var(--teal,#009EB9);color:var(--accent);font-weight:700">⏱ My timesheet</button><button data-goform="leave">🏖 Request leave</button><button data-goform="meetingroom">🏠 Book a meeting room</button><button data-goform="transport">🚗 Transport</button><button data-goform="itissue">🖥 IT issue</button><button data-goview="calendar">Calendar</button><button data-goview="staff">Staff</button><button data-goview="interns">Interns</button><button data-goview="help">Help me</button><button data-goview="settings" id="dash-settings" hidden>Settings</button>
     </div>
   </section>
 
   <section id="view-new" hidden>
     <div class="card-grid" id="chooser"></div>
     <div id="formhost" hidden>
-      <div style="margin-bottom:14px"><button class="btn small" id="backbtn">← All request types</button></div>
+      <div style="margin-bottom:14px"><button class="btn small" id="backbtn">← All forms</button></div>
       <div class="formwrap">
         <form class="panel" id="reqform" novalidate></form>
         <aside class="panel cycle" id="cyclebox" hidden></aside>
@@ -629,7 +629,7 @@ button,.btn,nav.tabs button,.dbbar button,.dbbar a.extdb,.side button,.side a.ex
       <p class="meta">Leads, bids in preparation, submitted proposals and outcomes. Visible to management (F&amp;A, directors, partner) only.</p>
       <div class="finh" id="bd-tiles" style="margin-bottom:10px"></div>
       <div class="filters">
-        <select id="bd-f"><option value="">All statuses</option><option>Considering</option><option>Proposal in preparation</option><option>Submitted - pending result</option><option>Won</option><option>Lost</option><option>Cancelled</option><option>Not pursuing</option></select>
+        <select id="bd-f"><option value="">All statuses</option><option>Considering the opportunity</option><option>Go / No-Go</option><option>In preparation</option><option>Review &amp; Pricing</option><option>Submission</option><option>Won</option><option>Lost</option><option>Cancelled</option><option>Not pursuing</option></select>
         <input id="bd-q" placeholder="Search the pipeline…">
         <button class="btn small" id="bd-dl">Export to Excel (CSV)</button>
       </div>
@@ -1038,6 +1038,7 @@ const FORMS={
       {k:"deliverableLoc",l:"Deliverable on the EcoConsult project site — link / location",req:1,showIf:{k:"conditions",v:["Milestones and deliverables"]},full:1},
       {k:"amount",l:"Invoice amount",t:"number",req:1},{k:"currency",l:"Currency",t:"select",opts:CURRENCIES},
       {k:"portalUpload",l:"Client portal submission required?",t:"select",opts:["No","Yes — F&A uploads (Masdar / ACWA / other)"]},
+      {k:"jofotaraFile",l:"JoFotara invoice (الفوترة الوطنية) — attach",t:"file",full:1},
       {k:"notes",l:"Notes",t:"textarea",full:1}]},
   payment:{prefix:"Payment",title:"Payment request — subcontractor / supplier invoice",
     route:"Line manager (PM verification) → <b>Maysoon / Tala (Finance &amp; Admin)</b>: commercial verification, cash-flow check, then payment per the Delegation of Authority with withholding per Jordanian law.",
@@ -1047,6 +1048,7 @@ const FORMS={
       {k:"costKind",l:"Cost centre type",t:"select",opts:["Proposal","General"],req:1,showIf:{k:"purpose",v:["Cost centre"]}},
       {k:"proposalCode",l:"Proposal code (e.g. PR26-xx)",req:1,showIf:{k:"costKind",v:["Proposal"]}},
       {k:"payee",l:"Paid to — consultant / subcontractor / supplier",req:1},
+      {k:"jofotaraFile",l:"Supplier JoFotara invoice (الفوترة) — attach",t:"file"},
       {k:"contractType",l:"Contract type",t:"select",opts:["Fixed fee","Time-based","Purchase order","Other"],req:1},
       {k:"contractFile",l:"Attach the contract",t:"file",req:1,full:1},
       {k:"deliverable",l:"Deliverable covered by this payment",req:1,showIf:{k:"contractType",v:["Fixed fee"]}},
@@ -1067,7 +1069,7 @@ const FORMS={
   transport:{prefix:"TRN",title:"Transportation request",direct:1,
     route:"Direct to <b>reception (Maryam / Anne)</b>, then <b>operations (Nelly / Karmel)</b> arrange it — no line-manager approval. Vehicle, driver or transport arrangements within Jordan — field visits, site trips, errands and staff movements.",
     hint:"Within Jordan only (city or governorates). Paste the Google Maps link of the destination so the driver finds it exactly.",
-    fields:[{k:"department",l:"Department",t:"select",opts:["E&S Advisory and Assessments","Economic Growth & Climate","ESG & Corporate Sustainability","Finance & Admin","Management","Company (general)"],req:1},
+    fields:[{k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","ECOLOGY","Finance & Admin","HR & Compliance","Communications","Management","Company (general)"],req:1},
       {k:"purpose",l:"Purpose of the trip",req:1},
       {k:"charge",l:"Charged to",t:"select",opts:["Project","Cost centre"],req:1},
       {k:"projectCode",l:"Project",t:"projectsel",req:1,showIf:{k:"charge",v:["Project"]}},
@@ -1107,7 +1109,7 @@ const FORMS={
     route:"Direct to <b>Finance & Admin</b>: the project is verified, registered with its EcoConsult code, and folders & trackers are opened.",
     fields:[{k:"projectName",l:"Project name",req:1},{k:"client",l:"Contracting entity (client)",req:1},
       {k:"donor",l:"Donor / financing institution"},
-      {k:"department",l:"Department",t:"select",opts:["E&S Advisory and Assessments","Economic Growth & Climate","ESG & Corporate Sustainability","Management"]},
+      {k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","Management"]},
       {k:"pm",l:"Project manager",req:1},
       {k:"ecoResources",l:"EcoConsult resources — tick the team from the department",t:"staffchk",full:1},
       {k:"value",l:"Contract value",t:"number",req:1},{k:"currency",l:"Currency",t:"select",opts:CURRENCIES},
@@ -1195,7 +1197,7 @@ const FORMS={
       {k:"docFor",l:"This production is for",t:"select",opts:["Project","Proposal","General"],req:1},
       {k:"projectCode",l:"Project",t:"projectsel",req:1,showIf:{k:"docFor",v:["Project"]}},
       {k:"proposalCode",l:"Proposal code (e.g. PR26-xx)",req:1,showIf:{k:"docFor",v:["Proposal"]}},
-      {k:"department",l:"Department",t:"select",opts:["E&S Advisory and Assessments","Economic Growth & Climate","ESG & Corporate Sustainability","Finance & Admin","Management"],req:1,showIf:{k:"docFor",v:["General"]}},
+      {k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","ECOLOGY","Finance & Admin","HR & Compliance","Communications","Management"],req:1,showIf:{k:"docFor",v:["General"]}},
       {k:"docName",l:"Document / report name",req:1},
       {k:"services",l:"What is needed — tick in the notes or list: sign · stamp · label · envelope · CD · binding · printing",full:1},
       {k:"copies",l:"Number of copies",t:"number"},
@@ -1233,6 +1235,120 @@ const FORMS={
       {k:"timeIn",l:"Actual arrival time (e.g. 08:30)",showIf:{k:"which",v:["Punch in","Both"]}},
       {k:"timeOut",l:"Actual leaving time (e.g. 17:00)",showIf:{k:"which",v:["Punch out","Both"]}},
       {k:"reason",l:"Reason",t:"textarea",req:1,full:1}]},
+  gapanalysis:{prefix:"GAP",title:"Gap analysis — PM-F-05 (live)",
+    route:"Prepared by you (the PM) → reviewed by your <b>line manager</b> → approved by your <b>Department Director</b> — then filed on the project record, matching the PM-F-05 approval block.",
+    hint:"One row per gap: the desired state, where you stand, what is missing, the action to close it, who owns it and by when. The Word version stays available below for the ISO file copy.",
+    fields:[
+      {k:"project",l:"Project",t:"projectsel",only:"ongoing",req:1},
+      {k:"context",l:"Context — what this analysis covers",t:"textarea",full:1}],
+    items:{label:"Gaps",cols:[["desired","Desired state"],["current","Current state"],["gap","Identified gap"],["action","Proposed action"],["resp","Responsible"],["timeline","Timeline"]]}},
+  progressreport:{prefix:"PRG",title:"Progress report — PM-F-15 (live)",direct:1,
+    route:"Goes to the <b>project's PM</b> first, then to the <b>Department Director</b> — the PM-F-15 flow, live. Overall status: <b>A</b> on track · <b>B</b> minor delays, manageable · <b>C</b> significant delays or critical issues.",
+    hint:"One report per period. Milestones met and missed with reasons, achievements this and next period, and the issues table with implications and actions. The Word version stays below for the ISO file copy.",
+    fields:[
+      {k:"project",l:"Project",t:"projectsel",only:"ongoing",req:1},
+      {k:"periodFrom",l:"Reporting period — from",t:"date",req:1},
+      {k:"periodTo",l:"Reporting period — to",t:"date",req:1},
+      {k:"reportNo",l:"Report no."},
+      {k:"overallStatus",l:"Overall status",t:"select",opts:["A — on track, progressing as planned","B — minor delays or issues, manageable","C — significant delays or critical issues"],req:1},
+      {k:"milestonesMet",l:"Milestones met",t:"textarea",full:1},
+      {k:"milestonesMissed",l:"Milestones missed & reasons",t:"textarea",full:1},
+      {k:"achievedThis",l:"Achievements this period",t:"textarea",full:1,req:1},
+      {k:"plannedNext",l:"Planned next period",t:"textarea",full:1},
+      {k:"attach",l:"Attachment (deliverable, photos, data)",t:"file"}],
+    items:{label:"Issues / delays",cols:[["issue","Issue / delay"],["implication","Implication"],["action","Action"]]}},
+  projinfo:{prefix:"PIS",title:"Project information sheet — PM-F-01 (live)",
+    route:"Prepared by the <b>PM</b> → reviewed by your <b>line manager</b> → approved by the <b>Department Director</b> — then filed on the project record.",
+    hint:"The project's identity card — kept current through the project. Photos and annexes attach at the bottom; the Word version stays below for the ISO file copy.",
+    fields:[
+      {k:"project",l:"Project",t:"projectsel",only:"ongoing",req:1},
+      {k:"background",l:"Project background — how the project came about",t:"textarea",full:1,req:1},
+      {k:"objectives",l:"Project objectives",t:"textarea",full:1,req:1},
+      {k:"description",l:"Project description",t:"textarea",full:1},
+      {k:"services",l:"Services provided by EcoConsult",t:"textarea",full:1,req:1},
+      {k:"achievements",l:"Major achievements & success story",t:"textarea",full:1},
+      {k:"crosscutting",l:"Cross-cutting issues — gender, age, disability, refugees & inclusion",t:"textarea",full:1},
+      {k:"photos",l:"Visual documentation (photos with captions)",t:"file"}],
+    items:{label:"Stakeholders & partners",cols:[["category","Category (partner / sub / gov / beneficiary / consultant)"],["org","Organization"],["contact","Contact person"],["position","Position"],["details","Contact details"]]}},
+  scopework:{prefix:"SOW",title:"Scope of work — PM-F-02 (live)",
+    route:"Prepared by the <b>PM</b> → reviewed by your <b>line manager</b> → approved by the <b>Department Director</b>. Scope changes need written client approval before acting.",
+    fields:[
+      {k:"project",l:"Project",t:"projectsel",only:"ongoing",req:1},
+      {k:"objective",l:"Purpose — primary goal",t:"textarea",full:1,req:1},
+      {k:"background",l:"Background",t:"textarea",full:1},
+      {k:"activities",l:"Main activities & critical tasks",t:"textarea",full:1,req:1},
+      {k:"boundaries",l:"Boundaries — in scope / beyond scope",t:"textarea",full:1,req:1},
+      {k:"location",l:"Implementation location & beneficiaries",t:"textarea",full:1},
+      {k:"payment",l:"Payment terms & LOE",t:"textarea",full:1},
+      {k:"timeline",l:"Timeline & schedule",t:"textarea",full:1}],
+    items:{label:"Deliverables",cols:[["output","Deliverable / output"],["content","Content requirements"],["deadline","Deadline"]]}},
+  stakeholdermap:{prefix:"STK",title:"Stakeholder mapping — PM-F-03 (live)",
+    route:"Prepared by the <b>PM</b> → reviewed by your <b>line manager</b> → approved by the <b>Department Director</b> — then filed on the project record.",
+    hint:"One row per stakeholder. Engagement approach: Collaborate (involve in decisions) · Consult (seek input) · Monitor (keep informed).",
+    fields:[{k:"project",l:"Project",t:"projectsel",only:"ongoing",req:1}],
+    items:{label:"Stakeholders",cols:[["name","Stakeholder"],["role","Role"],["interest","Interest (H/M/L)"],["influence","Influence (H/M/L)"],["expectations","Key expectations"],["approach","Engagement approach"]]}},
+  swot:{prefix:"SWT",title:"SWOT analysis — PM-F-06 (live)",
+    route:"Prepared by the <b>PM</b> → reviewed by your <b>line manager</b> → approved by the <b>Department Director</b> — then filed on the project record.",
+    fields:[
+      {k:"project",l:"Project",t:"projectsel",only:"ongoing",req:1},
+      {k:"strengths",l:"Strengths — internal advantages",t:"textarea",full:1,req:1},
+      {k:"weaknesses",l:"Weaknesses — internal gaps",t:"textarea",full:1,req:1},
+      {k:"opportunities",l:"Opportunities — external factors to leverage",t:"textarea",full:1,req:1},
+      {k:"threats",l:"Threats — project-specific risks",t:"textarea",full:1,req:1}]},
+  meetingagenda:{prefix:"AGN",title:"Meeting agenda — PM-F-11 (live)",
+    route:"Shared in advance per the PM Manual — goes to the <b>project's PM</b> to confirm, then it is filed; print or export it for the meeting.",
+    fields:[
+      {k:"project",l:"Project",t:"projectsel",only:"ongoing",req:1},
+      {k:"subject",l:"Subject",req:1},
+      {k:"mtgDate",l:"Date",t:"date",req:1},
+      {k:"mtgTime",l:"Time"},
+      {k:"attendees",l:"Participants",t:"textarea",full:1,req:1}],
+    items:{label:"Agenda items",cols:[["item","Item"],["owner","Led by"],["mins","Minutes"]]}},
+  mom:{prefix:"MOM",title:"Minutes of meeting — PM-F-12 (live)",
+    route:"Goes to the <b>project's PM</b> for approval, then filed on the project record — actions with owners and due dates tracked below.",
+    fields:[
+      {k:"project",l:"Project",t:"projectsel",only:"ongoing",req:1},
+      {k:"subject",l:"Subject",req:1},
+      {k:"mtgDate",l:"Date",t:"date",req:1},
+      {k:"attendees",l:"Attendees",t:"textarea",full:1,req:1},
+      {k:"discussion",l:"Discussion summary",t:"textarea",full:1,req:1}],
+    items:{label:"Actions & recommendations",cols:[["action","Action"],["responsible","Responsible"],["due","Due date"]]}},
+  qachecklist:{prefix:"QAC",title:"Deliverable review & QA — PM-F-14 (live)",
+    route:"Per the PM Manual: prepared by the <b>author</b> → first review by the <b>project's PM</b> → objective review by the <b>Department Director</b>. Complete for every deliverable before it goes to the client.",
+    fields:[
+      {k:"project",l:"Project",t:"projectsel",only:"ongoing",req:1},
+      {k:"deliverable",l:"Deliverable name / number",req:1},
+      {k:"version",l:"Version / revision",req:1},
+      {k:"chkScope",l:"Scope — responds to every requirement, nothing beyond scope",t:"select",opts:["Yes","No","N/A"],req:1},
+      {k:"chkContent",l:"Content — objectives, methodology & findings clear and complete",t:"select",opts:["Yes","No","N/A"],req:1},
+      {k:"chkData",l:"Data & analysis — sources cited, calculations checked",t:"select",opts:["Yes","No","N/A"],req:1},
+      {k:"chkFormat",l:"Format — EcoConsult template, numbering, language & branding",t:"select",opts:["Yes","No","N/A"],req:1},
+      {k:"chkClient",l:"Client requirements — naming, format and submission route",t:"select",opts:["Yes","No","N/A"],req:1},
+      {k:"outcome",l:"Review outcome",t:"select",opts:["Approved for submission","Approved after minor changes","Revise and resubmit for review"],req:1},
+      {k:"comments",l:"Review comments",t:"textarea",full:1},
+      {k:"attach",l:"The deliverable (attach)",t:"file"}]},
+  lessons:{prefix:"LSN",title:"Lessons learnt — PM-F-18 (live)",
+    route:"Prepared by the <b>PM</b> at closure → reviewed by your <b>line manager</b> → approved by the <b>Department Director</b> — feeds the next proposal and project.",
+    fields:[
+      {k:"project",l:"Project",t:"projectsel",req:1},
+      {k:"successes",l:"Key successes — what went well & why",t:"textarea",full:1,req:1},
+      {k:"challenges",l:"Challenges — what did not go well & root causes",t:"textarea",full:1,req:1},
+      {k:"impact",l:"Impact on timeline, cost, scope",t:"textarea",full:1},
+      {k:"recommendations",l:"Recommendations for future projects",t:"textarea",full:1,req:1}]},
+  consultanteval:{prefix:"CEV",title:"Consultant evaluation — PM-F-20 (live)",
+    route:"Completed by the <b>PM / evaluator</b> at closure → reviewed by your <b>line manager</b> → approved by the <b>Department Director</b> — the consultant's record for future engagements. Scale: 1 poor · 5 excellent.",
+    fields:[
+      {k:"consultant",l:"Consultant (from the register)",t:"register",req:1},
+      {k:"project",l:"Project / assignment",t:"projectsel",req:1},
+      {k:"rQuality",l:"Quality of work delivered (1-5)",t:"select",opts:["5","4","3","2","1"],req:1},
+      {k:"rTime",l:"Timeliness (1-5)",t:"select",opts:["5","4","3","2","1"],req:1},
+      {k:"rComm",l:"Communication & responsiveness (1-5)",t:"select",opts:["5","4","3","2","1"],req:1},
+      {k:"rTech",l:"Technical expertise (1-5)",t:"select",opts:["5","4","3","2","1"],req:1},
+      {k:"rCoop",l:"Cooperation with the team (1-5)",t:"select",opts:["5","4","3","2","1"],req:1},
+      {k:"strengths",l:"Key strengths",t:"textarea",full:1},
+      {k:"improve",l:"Areas for improvement",t:"textarea",full:1},
+      {k:"recommend",l:"Recommend for future projects?",t:"select",opts:["Yes","No"],req:1},
+      {k:"overall",l:"Overall rating (1-5)",t:"select",opts:["5","4","3","2","1"],req:1}]},
   refletter:{prefix:"REF",title:"Client reference letter — request from the client",direct:1,
     route:"Direct to <b>Administration</b> — they request the reference letter from the client at project completion and file it for future tenders.",
     fields:[
@@ -1245,7 +1361,7 @@ const FORMS={
     hint:"Attach the job description / TOR for the position. The recruitment tracker appears on the request once the position is approved — HR tick each stage, and the hire closes with the On Board form and an Onboarding request.",
     fields:[
       {k:"positionTitle",l:"Position title",req:1},
-      {k:"department",l:"Department",t:"select",opts:["E&S Advisory and Assessments","Economic Growth & Climate","ESG & Corporate Sustainability","Finance & Admin","Management"],req:1},
+      {k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","ECOLOGY","Finance & Admin","HR & Compliance","Communications","Management"],req:1},
       {k:"vacType",l:"Type",t:"select",opts:["New position","Replacement","Temporary / project-based","Internship to hire"],req:1},
       {k:"replacementFor",l:"Replacement for (name)",showIf:{k:"vacType",v:["Replacement"]}},
       {k:"contractType",l:"Contract",t:"select",opts:["Full time","Part time","Fixed term","Consultant"]},
@@ -1272,9 +1388,60 @@ const FORMS={
       {k:"kind",l:"Type",t:"select",opts:["Onboarding — new joiner","Offboarding — leaver"],req:1},
       {k:"empName",l:"Employee name",req:1},
       {k:"position",l:"Position / title"},
-      {k:"department",l:"Department",t:"select",opts:["E&S Advisory and Assessments","Economic Growth & Climate","ESG & Corporate Sustainability","Finance & Admin","Management"]},
+      {k:"department",l:"Department",t:"select",opts:["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","ECOLOGY","Finance & Admin","HR & Compliance","Communications","Management"]},
       {k:"effDate",l:"Start date / last working day",t:"date",req:1},
       {k:"notes",l:"Notes — anything the owners should know",t:"textarea",full:1}]},
+  gonogo:{prefix:"GNG",title:"Go / No-Go assessment — opportunity screening (live)",
+    route:"You screen the opportunity \u2192 your <b>line manager</b> \u2192 your <b>Department Director</b>. The decision — either way — is then recorded in the BD tracker, so we remember what we chose not to chase.",
+    hint:"Part A is facts straight from the RfP / ToR. Part B is judgement — fit, capacity, probability. Both Go and No-Go outcomes are recorded.",
+    fields:[
+      {k:"guideA",t:"info",full:1,text:"<b>Part A — the facts.</b> Taken from the RfP / ToR as published: what it is, who is buying, when it closes, roughly what it is worth."},
+      {k:"oppname",l:"Opportunity name",req:1},
+      {k:"donor",l:"Donor / client",req:1},
+      {k:"country",l:"Country"},
+      {k:"tender_no",l:"Tender / RFP no."},
+      {k:"closing",l:"Closing date",t:"date",req:1},
+      {k:"opp_type",l:"Type",t:"select",opts:["Tender / RFP","EOI / prequalification","Grant call","Framework","Direct award","Other"]},
+      {k:"est_value",l:"Estimated value (as stated)"},
+      {k:"eco_role",l:"EcoConsult role",t:"select",opts:["Lead","Partner / JV","Subcontractor","Sole bidder"]},
+      {k:"partners",l:"Partners needed / proposed"},
+      {k:"guideB",t:"info",full:1,text:"<b>Part B — the judgement.</b> Strategic fit, team capacity in the window, realistic chance of winning. Use the BD Decision Matrix below to score it."},
+      {k:"fit",l:"Fit with EcoConsult strategy & track record",t:"textarea",full:1,req:1},
+      {k:"capacity",l:"Team availability & capacity in the preparation window",t:"textarea",full:1},
+      {k:"winprob",l:"Win probability",t:"select",opts:["High","Medium","Low"]},
+      {k:"risks",l:"Key risks / red flags",t:"textarea",full:1},
+      {k:"recommendation",l:"Recommendation",t:"select",opts:["GO — prepare the proposal","NO-GO — do not pursue"],req:1},
+      {k:"rationale",l:"Rationale for the recommendation",t:"textarea",full:1}]},
+  bdregister:{prefix:"BDR",title:"Register opportunity — get the proposal (PR) code",direct:1,
+    route:"Direct to <b>Lana Daoud</b> (BD operations) — the opportunity is registered centrally, the next proposal code in line is issued (e.g. the 82nd proposal of 2026) and its folder opened under the PR code. The code appears on this request.",
+    fields:[
+      {k:"guide",t:"info",full:1,text:"<b>One register, one numberer.</b> Every proposal is registered centrally by BD so codes never collide. BD issues the PR code, opens the folder under it, and adds the opportunity to the BD tracker. When the project is later won, F&O links the PR code to the new project code."},
+      {k:"oppname",l:"Opportunity name",req:1},
+      {k:"donor",l:"Donor / client",req:1},
+      {k:"country",l:"Country"},
+      {k:"closing",l:"Closing date",t:"date"},
+      {k:"gonogo_ref",l:"Go / No-Go request ref (GNG-…)"},
+      {k:"pm",l:"Proposal manager (who leads the preparation)"}]},
+  bdinputs:{prefix:"BDI",title:"Proposal inputs & deadlines (PM \u2192 BD)",direct:1,
+    route:"Direct to <b>Lana Daoud</b> (BD operations) — tells BD what this proposal needs from the central files and sets the two dates the tracker lives by: the client deadline and the internal one.",
+    fields:[
+      {k:"guide",t:"info",full:1,text:"<b>Two deadlines, always.</b> The client deadline is fixed by the RfP; the internal deadline is yours, set earlier, so review and pricing are never done at midnight. BD records both in the tracker and reminds against them. BD is always CC'd on exchanges with the client."},
+      {k:"prcode",l:"PR code",req:1},
+      {k:"oppname",l:"Opportunity name"},
+      {k:"inputs",l:"What BD must provide — CVs, references, registrations, formats\u2026",t:"textarea",full:1,req:1},
+      {k:"client_deadline",l:"Client deadline",t:"date",req:1},
+      {k:"internal_deadline",l:"Internal deadline (before the client one)",t:"date",req:1},
+      {k:"notes",l:"Notes",t:"textarea",full:1}]},
+  bdsubmit:{prefix:"BDS",title:"Submission record — proposal sent",direct:1,
+    route:"Direct to <b>Lana Daoud</b> (BD operations) — confirms the proposal went out, the final files are filed under the PR code, and the tracker moves to <b>Submission</b>.",
+    fields:[
+      {k:"guide",t:"info",full:1,text:"<b>Close the loop.</b> Final technical and financial files go under the PR code folder — the submitted version, not the last draft. Follow-up stays PM-led; BD reminds until there is a result, and the tracker ends on Won or Lost."},
+      {k:"prcode",l:"PR code",req:1},
+      {k:"oppname",l:"Opportunity name"},
+      {k:"submission_date",l:"Submission date",t:"date",req:1},
+      {k:"method",l:"How it was submitted",t:"select",opts:["Client portal","Email","Hand delivery","Other"]},
+      {k:"final_value",l:"Final value as submitted"},
+      {k:"followup",l:"Follow-up plan (PM-led; BD reminds)",t:"textarea",full:1}]},
   correspondence:{prefix:"COR",title:"Outgoing correspondence — serial number",direct:1,
     route:"Direct to <b>Maryam Haddad</b> — she records the letter in the correspondence log and issues its EcoConsult serial number.",
     fields:[
@@ -1291,22 +1458,35 @@ const FORMS={
 const GROUPS=[
   ["Events & logistics",["evt_org","evt_att","evt_del","transport","correspondence"]],
   ["Procurement — third parties & agreements",["procurement","duediligence","agreement"]],
-  ["Project cycle",["tracker","invoicerequest","payment","riskreport","closeout","refletter","newproject"]],
+  ["Project cycle — phase by phase",["tracker","newproject","projinfo","stakeholdermap","scopework","gapanalysis","swot","meetingagenda","mom","qachecklist","invoicerequest","payment","progressreport","riskreport","closeout","lessons","consultanteval","refletter"]],
+  ["Proposal cycle — phase by phase",["gonogo","bdregister","bdinputs","bdsubmit"]],
   ["Everyday — internal requests",["stationery","kitchen","meetingroom","itissue","maintenance","bizcards"]],
   ["HR — people",["vacancy","leave","punchfix","onoff","empcert","raiseconcern"]],
   ["Internships",["internapp"]],
   ["Communications",["commsrequest"]],
 ];
 const STATUS={pending_manager:"Awaiting approval",submitted:"Submitted",in_review:"In review",approved:"Approved",completed:"Completed",rejected:"Rejected"};
-const DIRECTORS={"E&S Advisory and Assessments":"ibrahim.masri","Economic Growth & Climate":"sally.kafaween","ESG & Corporate Sustainability":"jude.dahdal","Finance & Admin":"lana.daoud","Management":"lana.daoud"};
+const DIRECTORS={"Environmental & Social (E&S) Advisory":"ibrahim.masri","Economic Growth & Climate":"sally.kafaween","ESG Advisory":"jude.dahdal","ECOLOGY":"haithem.ali","Finance & Admin":"lana.daoud","HR & Compliance":"natalie.batshoun","Management":"lana.daoud"};
 const FO_MANAGER="maysoon.salem", FO_DIRECTOR="lana.daoud";
 const roleOf=(k,fb)=>{const x=approles.find(a=>a.role_key===k);return (x&&x.person_id)||fb||null;};
 const foManager=()=>roleOf("fo_manager",FO_MANAGER), foDirector=()=>roleOf("fo_director",FO_DIRECTOR);
 const deptDirector=d=>roleOf("dir:"+d,DIRECTORS[d]);
-const PRE_CHAINS={procurement:1,vacancy:1};
+const PRE_CHAINS={procurement:1,vacancy:1};const MID_CHAINS={gapanalysis:1,projinfo:1,scopework:1,stakeholdermap:1,swot:1,lessons:1,consultanteval:1,gonogo:1};
 const EXEC_CHAINS=t=>({evt:[foDirector()],procurement:[foDirector()],invoicerequest:[foManager(),foDirector()],payment:[foManager(),foDirector()],empcert:[foDirector()],internapp:[foDirector()],duediligence:[foDirector()],vacancy:[foDirector()],commsrequest:[foDirector()]})[t]||null;
 const curApprover=r=>r.status==="pending_manager"?((r.chain&&r.chain.ids)?r.chain.ids[r.chain.idx||0]:r.manager_id):null;
 const FORM_TEMPLATES={
+  gonogo:[
+    ["BD Decision Matrix — score the opportunity","bd/ECO BD Decision Matrix.xlsx"],
+    ["Opportunity Screening & Proposal Process","bd/ECO Opportunity Screening and Proposal Process.docx"]],
+  bdregister:[
+    ["Opportunity Screening & Proposal Process","bd/ECO Opportunity Screening and Proposal Process.docx"]],
+  bdinputs:[
+    ["Financial Proposal Template","bd/ECO Financial Proposal Template.xlsx"],
+    ["Letter of Intent Template","bd/ECO Letter of Intent Template.docx"],
+    ["Teaming Agreement Template","bd/ECO Teaming Agreement Template.docx"],
+    ["NDA Template","bd/NDA Template.docx"]],
+  bdsubmit:[
+    ["Financial Proposal Template","bd/ECO Financial Proposal Template.xlsx"]],
   procurement:[
     ["Purchase Request — QF-PU-01-02","Purchase Request QF-PU-01-02.docx"],
     ["TOR template (services)","TOR Template.docx"],
@@ -1343,9 +1523,26 @@ const FORM_TEMPLATES={
     ["PM-F-15 Progress Report","pm/PM-F-15 Progress Report.docx"]],
   riskreport:[
     ["PM-F-09 Risk Register","pm/PM-F-09 Risk Register.xlsx"]],
+  invoicerequest:[
+    ["EcoConsult Invoice Template","EcoConsult Invoice Template.docx"]],
   payment:[
+    ["EcoConsult Invoice Template (for the sub-consultant's invoice)","EcoConsult Invoice Template.docx"],
     ["PM-F-16 Consultant Timesheet","pm/PM-F-16 Consultant Timesheet.xlsx"],
     ["PM-F-20 Consultant Evaluation Form","pm/PM-F-20 Consultant Evaluation Form.docx"]],
+  gapanalysis:[
+    ["PM-F-05 Gap Analysis — Word version (ISO file copy)","pm/PM-F-05 Gap Analysis.docx"],
+    ["PM-F-06 SWOT Analysis","pm/PM-F-06 SWOT Analysis.docx"]],
+  progressreport:[
+    ["PM-F-15 Progress Report — Word version (ISO file copy)","pm/PM-F-15 Progress Report.docx"]],
+  projinfo:[["PM-F-01 — Word version (ISO file copy)","pm/PM-F-01 Project Information Sheet.docx"]],
+  scopework:[["PM-F-02 — Word version (ISO file copy)","pm/PM-F-02 Scope of Work.docx"]],
+  stakeholdermap:[["PM-F-03 — Word version (ISO file copy)","pm/PM-F-03 Stakeholder Mapping.docx"]],
+  swot:[["PM-F-06 — Word version (ISO file copy)","pm/PM-F-06 SWOT Analysis.docx"]],
+  meetingagenda:[["PM-F-11 — Word version (ISO file copy)","pm/PM-F-11 Meeting Agenda.docx"]],
+  mom:[["PM-F-12 — Word version (ISO file copy)","pm/PM-F-12 Minutes of Meeting.docx"]],
+  qachecklist:[["PM-F-14 — Word version (ISO file copy)","pm/PM-F-14 Deliverable Review & QA Checklist.docx"]],
+  lessons:[["PM-F-18 — Word version (ISO file copy)","pm/PM-F-18 Lessons Learnt Form.docx"]],
+  consultanteval:[["PM-F-20 — Word version (ISO file copy)","pm/PM-F-20 Consultant Evaluation Form.docx"],["PM-F-21 Consultant Survey (send to the consultant)","pm/PM-F-21 Consultant Survey.docx"]],
   closeout:[
     ["PM-F-17 Project Closure Form","pm/PM-F-17 Project Closure Form.docx"],
     ["PM-F-19 Client Satisfaction Survey","pm/PM-F-19 Client Satisfaction Survey.docx"],
@@ -1366,7 +1563,7 @@ const CYCLES={
 ["Invoice validated by the Senior Specialist's signature, verified by the Finance & Admin Director, passed to Accounting — closed","completed"]],
   duediligence:[["You nominate the third party","pending_manager"],["Your line manager approves","pending_manager"],["Operations run the due-diligence checks","in_review"],["Lana Daoud approves — the third party joins the register for 12 months","approved"],["Register updated; contracts and payments unlocked","completed"]],
   agreement:[["You submit — straight to the Finance & Admin Director","submitted"],["Template prepared and reviewed; no standard clauses amended","in_review"],["Signed — in ink or through the e-signature link: the counterparty reads the contract online, draws the signature, and it is recorded with date, time and the document fingerprint; countersigned copy back within 7 days — no work before execution","approved"],["Filed — work may start","completed"]],
-  invoicerequest:[["You submit once the milestone is completed and accepted","submitted"],["Maysoon / Tala prepare the invoice — within 1 working day","in_review"],["Finance & Admin Manager approves","pending_manager"],["Finance & Admin Director approves","pending_manager"],["Invoice issued — sent to the client with the EcoConsult payment link / uploaded to the client portal","approved"],["The client confirms the transfer on the payment page — value date, amount and SWIFT copy land on the request — payment received and recorded; monthly follow-up until then","completed"]],
+  invoicerequest:[["You submit once the milestone is completed and accepted","submitted"],["Maysoon / Tala prepare the invoice — within 1 working day","in_review"],["Finance & Admin Manager approves","pending_manager"],["Finance & Admin Director approves","pending_manager"],["Invoice issued — JoFotara invoice attached to this request, then sent to the client with the EcoConsult payment link / uploaded to the client portal","approved"],["The client confirms the transfer on the payment page — value date, amount and SWIFT copy land on the request — payment received and recorded; monthly follow-up until then","completed"]],
   payment:[["You submit with the invoice details","submitted"],["Your line manager (PM) verifies the deliverables","pending_manager"],["Maysoon / Tala verify the invoice, contract and register — within 1 working day","in_review"],["Finance & Admin Manager approves","pending_manager"],["Finance & Admin Director approves","pending_manager"],["Paid per the Delegation of Authority, withholding per Jordanian law","approved"],["Recorded and filed","completed"]],
   riskreport:[["You submit — straight to the management representative","submitted"],["Reviewed by the Management Representative with the Department Director and the Finance & Admin Director","in_review"],["Action agreed","approved"],["Closed","completed"]],
   transport:[["You submit the request — straight to reception","submitted"],["Reception (Maryam / Anne) log it and hand it to operations","in_review"],["Operations (Nelly / Karmel) arrange the vehicle, driver or rental — transport confirmed to you and the driver","approved"],["Trip done, costs settled and filed","completed"]],
@@ -1396,7 +1593,28 @@ const CYCLES={
   leave:[["You submit the leave / vacation request","pending_manager"],["Your line manager approves","pending_manager"],["HR (Anne Haddad) record it against your leave balance","in_review"],["Recorded — you and your manager can see it in the request history","completed"]],
   empcert:[["You request the certificate","submitted"],["HR prepare it on letterhead","in_review"],["Director approval (Lana Daoud)","pending_manager"],["Signed, stamped and handed to you","completed"]],
   bizcards:[["You send the request with the delivery deadline","submitted"],["Administration produce the package — sign, stamp, label, envelope, CD, binding, printing","in_review"],["Package ready & delivered","completed"]],
+  gonogo:[["You screen the opportunity — Part A facts, Part B judgement","submitted"],["Your line manager reviews","pending_manager"],["Your Department Director decides Go or No-Go","pending_manager"],["The outcome — either way — is recorded in the BD tracker by BD","approved"],["GO \u2192 register it and get the PR code (next form)","completed"]],
+  bdregister:[["You submit the opportunity for registration","submitted"],["BD registers it centrally and issues the next PR code in line","in_review"],["The PR code appears on this request — BD opens the folder under it","approved"],["Opportunity added to the BD tracker as In preparation","completed"]],
+  bdinputs:[["You list what BD must provide, with the client and internal deadlines","submitted"],["BD records both dates in the tracker and assembles the inputs","in_review"],["Inputs delivered — BD reminds against the internal deadline","approved"],["Tracker shows Review & Pricing as the internal deadline approaches","completed"]],
+  bdsubmit:[["You confirm the proposal went out and the final files are under the PR code","submitted"],["BD checks the filing and moves the tracker to Submission","in_review"],["Follow-up is PM-led; BD reminds until there is a result","approved"],["Result recorded — Won (F&O opens the project code) or Lost (lessons kept)","completed"]],
   correspondence:[["You submit with the letter attached","submitted"],["Maryam records it in the correspondence log and issues the next EcoConsult serial number","in_review"],["The serial appears on this request — write it on the letter before sending","approved"],["Letter sent and filed","completed"]],
+  projinfo:[["The PM prepares the information sheet","pending_manager"],["Your line manager reviews","pending_manager"],["The Department Director approves","pending_manager"],["Approved — filed on the project record; tick PM-F-01 in the project PM cycle","completed"]],
+  scopework:[["The PM prepares the scope of work","pending_manager"],["Your line manager reviews","pending_manager"],["The Department Director approves","pending_manager"],["Approved — filed; scope changes need written client approval before acting","completed"]],
+  stakeholdermap:[["The PM maps the stakeholders — one row each","pending_manager"],["Your line manager reviews","pending_manager"],["The Department Director approves","pending_manager"],["Approved — filed on the project record; tick PM-F-03","completed"]],
+  swot:[["The PM prepares the SWOT","pending_manager"],["Your line manager reviews","pending_manager"],["The Department Director approves","pending_manager"],["Approved — filed on the project record; tick PM-F-06","completed"]],
+  meetingagenda:[["You prepare the agenda and share it in advance","pending_manager"],["The project's PM confirms","pending_manager"],["Filed — print or export for the meeting","completed"]],
+  mom:[["You record the minutes with actions, owners and due dates","pending_manager"],["The project's PM approves","pending_manager"],["Filed on the project record; tick PM-F-12","completed"]],
+  qachecklist:[["The author completes the checklist with the deliverable attached","pending_manager"],["The project's PM does the first review","pending_manager"],["The Department Director gives the objective review","pending_manager"],["Approved — the deliverable may go to the client; tick PM-F-14","completed"]],
+  lessons:[["The PM records successes, challenges and recommendations","pending_manager"],["Your line manager reviews","pending_manager"],["The Department Director approves","pending_manager"],["Approved — filed; feeds the next proposal; tick PM-F-18","completed"]],
+  consultanteval:[["The PM / evaluator rates the consultant","pending_manager"],["Your line manager reviews","pending_manager"],["The Department Director approves","pending_manager"],["Approved — on the consultant's record for future engagements; tick PM-F-20","completed"]],
+  progressreport:[["You prepare the report for the period","pending_manager"],
+["The project's PM reviews","pending_manager"],
+["The Department Director approves","pending_manager"],
+["Approved — filed on the project record; tick PM-F-15 in the project PM cycle","completed"]],
+  gapanalysis:[["You prepare the analysis — one row per gap","pending_manager"],
+["Your line manager reviews","pending_manager"],
+["Your Department Director approves","pending_manager"],
+["Approved — filed on the project record; tick PM-F-05 in the project PM cycle","completed"]],
   refletter:[["You request the letter at project completion","submitted"],["Administration request it from the client","in_review"],["Letter received","approved"],["Filed for future tenders","completed"]],
 };
 
@@ -1438,7 +1656,7 @@ $("si-btn").addEventListener("click",async()=>{
   if(!pw){msg.textContent="Enter your password.";return;}
   msg.textContent="Signing in…";
   const {data:em}=await supa.rpc("auth_email",{pid});
-  const {error}=await supa.auth.signInWithPassword({email:em||pid+"@ecoconsult.jo",password:pw});
+  const {error}=await supa.auth.signInWithPassword({email:em||pid+"@ecoconsult.com",password:pw});
   if(error)msg.textContent=/Invalid login/i.test(error.message)?"Wrong password — try again, or use the email link below.":("Couldn't sign in: "+error.message);
 });
 $("si-pass").addEventListener("keydown",e=>{if(e.key==="Enter")$("si-btn").click();});
@@ -1827,11 +2045,7 @@ document.addEventListener("click",e=>{
   const gm=e.target.closest("[data-gomod]");
   if(gm){
     const mod=gm.dataset.gomod;
-    if(mod==="proposals"){
-      if(typeof canBD==="function"&&canBD()){const b=document.querySelector('#tabs [data-view="bd"],#sidenav [data-view="bd"]');if(b){switchView(b);return;}}
-      window.open(PROPOSALS_URL,"_blank","noopener");return;
-    }
-    const DEF={projects:[["Project cycle"],"Projects"],procurement:[["Procurement"],"Procurement & third party"],admin:[["Events & logistics","Everyday"],"Admin & logistics"],hr:[["HR — people","Internships"],"HR & recruitment"],communications:[["Communications"],"Communications"]}[mod];
+    const DEF={projects:[["Project cycle"],"Projects"],proposals:[["Proposal cycle"],"Proposals & BD"],procurement:[["Procurement"],"Procurement & third party"],admin:[["Events & logistics","Everyday"],"Admin & logistics"],hr:[["HR — people","Internships"],"HR & recruitment"],communications:[["Communications"],"Communications"]}[mod];
     if(!DEF)return;
     const [WANT,LABEL]=DEF;
     const b2=document.querySelector('#tabs [data-view="new"]');
@@ -1842,12 +2056,13 @@ document.addEventListener("click",e=>{
       ch.insertAdjacentHTML("afterbegin",`<div class="modfilter" style="grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-bottom:2px">
         <b style="font-size:16px">${LABEL}</b>
         ${mod==="projects"?`<button type="button" class="btn small" data-goview="projects" style="border-color:var(--fresh)">My projects — open the database</button>`:""}
-        <button type="button" class="btn small" data-modall>Show all request types</button></div>`);
+        ${mod==="proposals"?(typeof canBD==="function"&&canBD()?`<button type="button" class="btn small" data-goview="bd" style="border-color:var(--fresh)">BD pipeline — open the tracker</button>`:`<a class="btn small" href="${PROPOSALS_URL}" target="_blank" rel="noopener" style="border-color:var(--fresh)">Proposals database ↗</a>`):""}
+        <button type="button" class="btn small" data-modall>Show all forms</button></div>`);
       ch.querySelectorAll(".module").forEach(m=>{
         const h=m.querySelector("h2");const t2=h?h.textContent:"";
-        const want=WANT.some(w=>t2.includes(w));
+        const want=WANT.some(w=>t2.includes(w))||(mod==="projects"&&m.classList.contains("pmphase"))||(mod==="proposals"&&m.classList.contains("bdphase"));
         m.style.display=want?"":"none";
-        if(want&&m.classList.contains("closed")){
+        if(want&&m.classList.contains("closed")&&!m.classList.contains("pmphase")&&!m.classList.contains("bdphase")){
           m.classList.remove("closed");
           const mc=m.querySelector(".modcount");
           if(mc)mc.textContent="\u25be "+mc.textContent.slice(2);
@@ -1897,7 +2112,7 @@ function renderHome(){
   const can=typeof canBD==="function"&&canBD();
   $("myprop-panel").hidden=!can;
   if(can){
-    const ACT=["Considering","Proposal in preparation","Submitted - pending result"];
+    const ACT=["Considering the opportunity","Go / No-Go","In preparation","Review & Pricing","Submission"];
     const act=bdopps.filter(o=>ACT.includes(o.status));
     $("myprop-list").innerHTML=act.length?act.slice(0,8).map(o=>`<div class="homerow" data-goview="bd"><b>${esc(o.name.slice(0,48))}</b><span class="chip st-in_review">${esc(o.status)}</span></div>`).join("")
       :'<p class="meta">No active proposals in the pipeline.</p>';
@@ -1951,10 +2166,11 @@ $("cal-next").addEventListener("click",()=>{calMonth=new Date(calMonth.getFullYe
 function renderChooser(){
   $("chooser").innerHTML=GROUPS.map(([label,keys],gi)=>{
     const vis=keys.filter(k=>{const f=FORMS[k];return !f.only||!me||f.only.includes(me.id)||isOps();});
+    if(label.indexOf("phase by phase")>=0)return label.indexOf("Proposal")===0?bdFlowSections():pmFlowSections();
     return `<section class="module${gi?" closed":""}"><h2 data-modtog>${esc(label)}<span class="modcount">${gi?"▸":"▾"} ${vis.length} form${vis.length>1?"s":""}</span></h2><div class="cards">`+
     vis.map(k=>{const f=FORMS[k];
       return `<button type="button" class="card" data-form="${k}"><h3>${esc(f.title)}<span class="infodot" aria-hidden="true">i</span></h3><span class="tip">${f.route}</span></button>`;}).join("")+
-    (label==="Project cycle"?pmLibraryHtml():"")+(label==="HR — people"?recLibraryHtml():"")+
+    (label==="HR — people"?recLibraryHtml():"")+
     `</div></section>`;}).join("");
   $("chooser").querySelectorAll("[data-modtog]").forEach(h=>h.addEventListener("click",()=>{
     const m=h.closest(".module");m.classList.toggle("closed");
@@ -2035,7 +2251,7 @@ function openForm(key){
       ${f.hint?`<div class="notice">${esc(f.hint)}</div>`:""}${cutoffNotice()}
       <div id="custombody"></div>
       ${urgencyBox()}
-      <div class="formfoot"><button class="btn primary" type="submit" id="submitbtn">Submit request</button><span class="err" id="formerr" hidden></span></div>`;
+      <div class="formfoot"><button class="btn primary" type="submit" id="submitbtn">Submit</button><span class="err" id="formerr" hidden></span></div>`;
     wireUrgency();
     if(f.custom==="evt")initEvt(); else initProc();
     return;
@@ -2059,7 +2275,7 @@ function openForm(key){
       <div style="margin-top:6px"><button type="button" class="btn small" id="addrow">+ Add line</button></div></div>`;
   }
   html+=cutoffNotice()+urgencyBox();
-  html+=`<div class="formfoot"><button class="btn primary" type="submit" id="submitbtn">Submit request</button><span class="err" id="formerr" hidden></span></div>`;
+  html+=`<div class="formfoot"><button class="btn primary" type="submit" id="submitbtn">Submit</button><span class="err" id="formerr" hidden></span></div>`;
   $("reqform").innerHTML=html;
   wireUrgency();
   if(window.applyShowIf){applyShowIf();updateLeaveDef();$("reqform").addEventListener("change",()=>{applyShowIf();updateLeaveDef();});}
@@ -2211,6 +2427,10 @@ $("reqform").addEventListener("submit",async e=>{
     let chain=null;
     if(mgr&&!f.confidential){
       let ids=[mgr];
+      if(MID_CHAINS[f.base||currentForm]){
+        const dd2=deptDirector((personOf(me.id)||{}).dept||"");
+        if(dd2)ids.push(dd2);
+      }
       if(PRE_CHAINS[f.base||currentForm]){
         const dd=deptDirector((personOf(me.id)||{}).dept||"");
         if(dd)ids.push(dd);
@@ -2221,6 +2441,15 @@ $("reqform").addEventListener("submit",async e=>{
       ids=ids.filter((x,i)=>x&&x!==me.id&&ids.indexOf(x)===i);
       if(ids.length)chain={ids,idx:0,phase:"pre"};
     }
+    {const PMROUTE={progressreport:["pm","dd"],qachecklist:["pm","dd"],meetingagenda:["pm"],mom:["pm"]}[f.base||currentForm];
+    if(PMROUTE){
+      const pj=projects.find(p2=>((p2.code?p2.code+" — ":"")+p2.name)===data.project);
+      let ids2=[];
+      if(PMROUTE.includes("pm")&&pj&&pj.pm_id)ids2.push(pj.pm_id);
+      if(PMROUTE.includes("dd")){const dd3=deptDirector((pj&&pj.department)||me.dept||"");if(dd3)ids2.push(dd3);}
+      ids2=ids2.filter((x,i)=>x&&x!==me.id&&ids2.indexOf(x)===i);
+      chain=ids2.length?{ids:ids2,idx:0,phase:"pre"}:null;
+    }}
     const status=chain?"pending_manager":"submitted";
     const {data:ins,error}=await supa.from("requests").insert({ref,type:(f.base||currentForm),status,person_id:me.id,
       manager_id:f.confidential?null:(chain?chain.ids[0]:null),confidential:!!f.confidential,fields:data,items,chain}).select().single();
@@ -2319,7 +2548,7 @@ function initEvt(){
   $("custombody").innerHTML=
     sect("req","Request",
       Lsel("e_type","Request type",["ARRANGEMENT — Organize an Event","PARTICIPATION — Attend an Event","DELIVERY_PICKUP — Deliver / Collect Items"],1)+
-      Lsel("e_dept","Department",["E&S Advisory and Assessments","Economic Growth & Climate","ESG & Corporate Sustainability","Finance & Admin","Management","Company — general activity"],1)+
+      Lsel("e_dept","Department",["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","ECOLOGY","Finance & Admin","HR & Compliance","Communications","Management","Company — general activity"],1)+
       Lsel("e_scope","Location category",["CITY — In city (Amman)","GOVERNORATE — Outside city, within Jordan","ABROAD — Abroad"],1)+
       Lsel("e_charge","Charge to",["Project","Cost centre"],1)+
       L("e_project","Project *",`<select id="e_project"><option value=""></option>${projOptions().map(p=>`<option>${esc(p)}</option>`).join("")}</select>`)+
@@ -2951,7 +3180,7 @@ function onoffHtml(r){
       <span>${l} — <b>${own}</b>${done[k]?` <span class="chip st-approved">done</span>`:""}</span></label>`).join("")}</div></div>`;
 }
 function extraDetail(r){
-  const ser=(r.type==="correspondence"&&r.fields&&r.fields.serial)?`<p class="meta" style="margin:8px 0 0"><b>Issued serial number: </b><b style="color:var(--cta)">${esc(r.fields.serial)}</b></p>`:"";
+  const ser=(r.type==="correspondence"&&r.fields&&r.fields.serial)?`<p class="meta" style="margin:8px 0 0"><b>Issued serial number: </b><b style="color:var(--cta)">${esc(r.fields.serial)}</b></p>`:(r.type==="bdregister"&&r.fields&&r.fields.prcode)?`<p class="meta" style="margin:8px 0 0"><b>PR code: </b><b style="color:var(--cta)">${esc(r.fields.prcode)}</b></p>`:"";
   const mine=(rqfiles||[]).filter(x=>x.request_id===r.id).map(x=>({path:x.path,label:x.label||"File",name:x.name}));
   (tpinv||[]).filter(x=>x.request_id===r.id).forEach(x=>{
     const sub=(tpsubs||[]).find(ss=>ss.token===x.token);
@@ -3059,10 +3288,12 @@ function actionBtns(r,mode){
   }
   if(!btns)return "";
   const npIn=(mode==="ops"&&r.type==="newproject"&&(r.status==="submitted"||r.status==="in_review"))
-    ?`<input id="npcode-${r.id}" placeholder="EcoConsult code (empty = next in line)" style="max-width:220px"> <input id="npfold-${r.id}" placeholder="Project folder link on the server (SharePoint)" style="max-width:320px">`:"";
+    ?`<input id="npcode-${r.id}" placeholder="EcoConsult code (empty = next in line)" style="max-width:220px"> <input id="npfold-${r.id}" placeholder="Folder link — name it [Year]-[Code]-[Type]-[Name]-[Location] per PM-G-02" style="max-width:340px">`:"";
   const corIn=(mode==="ops"&&r.type==="correspondence"&&r.status!=="completed"&&r.status!=="rejected")
     ?`<input id="corser-${r.id}" placeholder="Serial — code/yyyy/gen no./related no." style="max-width:260px" value="${esc((r.fields||{}).serial||"")}">`:"";
-  return `<div class="actions">${btns}${npIn}${corIn}<input id="note-${r.id}" placeholder="Note (optional — required to reject)" maxlength="300"></div>`;
+  const bdrIn=(mode==="ops"&&r.type==="bdregister"&&r.status!=="completed"&&r.status!=="rejected")
+    ?`<input id="bdrpr-${r.id}" placeholder="PR code — e.g. PR-2026-082" style="max-width:220px" value="${esc((r.fields||{}).prcode||"")}">`:"";
+  return `<div class="actions">${btns}${npIn}${corIn}${bdrIn}<input id="note-${r.id}" placeholder="Note (optional — required to reject)" maxlength="300"></div>`;
 }
 function rowHtml(r,mode){
   const f=FORMS[r.type]||{title:r.type};
@@ -3545,6 +3776,8 @@ async function doAction(id,act){
     }else{
       patch={status:(ch&&ch.phase==="exec")?"approved":"submitted"};
       label=`Approved by ${meLabel}`;
+      if(["gapanalysis","progressreport","projinfo","scopework","stakeholdermap","swot","meetingagenda","mom","qachecklist","lessons","consultanteval"].includes(r.type)){patch={status:"completed"};label=`Approved by ${meLabel} — filed on the project record`;}
+      else if(r.type==="gonogo"){patch={status:"completed"};label=`Decision by ${meLabel} — ${((r.fields||{}).recommendation||"").indexOf("NO-GO")===0?"NO-GO recorded":"GO — register the opportunity next"} (BD records it in the tracker)`;}
       if(r.type==="punchfix"){
         const fd=r.fields||{};
         const mk=async(kind,tm)=>{
@@ -3574,6 +3807,10 @@ async function doAction(id,act){
     if(r.type==="correspondence"&&isOps()){
       const si=$("corser-"+id);
       if(si&&si.value.trim())patch.fields={...(r.fields||{}),serial:si.value.trim()};
+    }
+    if(r.type==="bdregister"){
+      const bi=$("bdrpr-"+id);
+      if(bi&&bi.value.trim())patch.fields={...(r.fields||{}),prcode:bi.value.trim()};
     }
     if(r.type==="newproject"&&newStatus==="approved"&&isOps()){
       const fd=r.fields||{};
@@ -3626,7 +3863,7 @@ function renderDbForms(){
   if(addPanel)addPanel.hidden=!canAdd;
   if(!canAdd){return;}
   $("proj-form").innerHTML=inp("pj-code","Project code (empty = next in line, e.g. 26-48)")+inp("pj-name","Project name *")+inp("pj-client","Client")
-    +selp("pj-dept","Department",[["E&S Advisory and Assessments","E&S Advisory and Assessments"],["Economic Growth & Climate","Economic Growth & Climate"],["ESG & Corporate Sustainability","ESG & Corporate Sustainability"],["Management","Management"]])
+    +selp("pj-dept","Department",[["Environmental & Social (E&S) Advisory","Environmental & Social (E&S) Advisory"],["Economic Growth & Climate","Economic Growth & Climate"],["ESG Advisory","ESG Advisory"],["Management","Management"]])
     +selp("pj-pm","Project manager",pplOpts())+inp("pj-start","Start date","date")+inp("pj-end","End date","date")
     +inp("pj-value","Value","number")+selp("pj-cur","Currency",[["USD","USD"],["JOD","JOD"],["EUR","EUR"],["AED","AED"]])
     +selp("pj-status","Status",[["ongoing","Ongoing"],["on_hold","On hold"],["completed","Completed"]])
@@ -3822,7 +4059,7 @@ $("bda-add").addEventListener("click",async()=>{
     opp_type:$("bda-type").value,our_role:$("bda-role").value,
     closing_date:$("bda-close").value||null,eco_share_jod:$("bda-share").value||null,
     folder_url:$("bda-folder").value.trim()||null,
-    brief:$("bda-brief").value.trim()||null,status:"Considering",created_by:me.id});
+    brief:$("bda-brief").value.trim()||null,status:"Considering the opportunity",created_by:me.id});
   if(error){err.textContent=error.message;err.hidden=false;return;}
   ["bda-name","bda-donor","bda-country","bda-tender","bda-brief","bda-share","bda-folder"].forEach(i=>$(i).value="");
   $("bda-ok").textContent="Added as OP-"+String(next).padStart(3,"0")+".";
@@ -4027,6 +4264,43 @@ function loeHtml(p){
       <input id="loe-days" type="number" placeholder="Planned days" style="flex:0 1 110px;width:auto">
       <button type="button" class="btn small" data-ladd="${p.id}">+ Add</button></div>`:""}</div>`;
 }
+function ganttHtml(p){
+  const cons=pcons.filter(c=>c.project_id===p.id).map(c=>c.id);
+  const ms=pmils.filter(m2=>cons.includes(m2.contract_id)&&(m2.planned_date||m2.invoice_date)).map(m2=>({
+    label:m2.label||m2.deliverable||"Milestone",date:m2.planned_date||m2.invoice_date,
+    st:(+m2.payment_amount>0?"paid":(m2.invoice_date?"invoiced":"planned"))}));
+  if(!p.start_date&&!p.end_date&&!ms.length)return "";
+  const dts=[p.start_date,p.end_date,...ms.map(x=>x.date)].filter(Boolean).map(d=>new Date(d).getTime());
+  if(!dts.length)return "";
+  let t0=Math.min(...dts),t1=Math.max(...dts);
+  if(t1-t0<86400000*30)t1=t0+86400000*30;
+  const pad=(t1-t0)*0.04;t0-=pad;t1+=pad;
+  const pct=t=>Math.min(100,Math.max(0,(t-t0)/(t1-t0)*100));
+  const months=[];{let d=new Date(t0);d=new Date(d.getFullYear(),d.getMonth(),1);
+    while(d.getTime()<t1){months.push({x:pct(d.getTime()),l:d.toLocaleDateString("en-GB",{month:"short",year:months.length?undefined:"2-digit"})});d=new Date(d.getFullYear(),d.getMonth()+1,1);}}
+  const now=Date.now();
+  const STC={paid:"#7CB342",invoiced:"#009EB9",planned:"#8FC2D1"};
+  const bar=p.start_date&&p.end_date?`<div style="position:absolute;left:${pct(new Date(p.start_date).getTime())}%;width:${Math.max(2,pct(new Date(p.end_date).getTime())-pct(new Date(p.start_date).getTime()))}%;top:4px;height:12px;background:linear-gradient(90deg,#0F4563,#009EB9);border-radius:6px"></div>`:"";
+  return `<div class="panel"><h3>Schedule — live Gantt</h3>
+    <p class="meta" style="margin-top:0">Drawn automatically from the project dates and the milestones below — nothing extra to fill. <span style="color:#7CB342;font-weight:600">●</span> paid · <span style="color:#009EB9;font-weight:600">●</span> invoiced · <span style="color:#8FC2D1;font-weight:600">●</span> planned</p>
+    <div style="position:relative;margin:4px 0 0 0;padding:0 0 4px 0">
+      <div style="position:relative;height:16px;border-bottom:1px solid var(--line)">
+        ${months.map(m2=>`<span style="position:absolute;left:${m2.x}%;font-size:10px;color:var(--muted);transform:translateX(-50%)">${m2.l}</span>`).join("")}
+      </div>
+      <div style="position:relative;height:22px">${bar}
+        ${now>t0&&now<t1?`<div style="position:absolute;left:${pct(now)}%;top:0;bottom:0;width:2px;background:#B3261E;opacity:.7" title="today"></div>`:""}
+      </div>
+      ${ms.sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(x=>`
+      <div style="display:flex;align-items:center;gap:8px;margin:3px 0">
+        <span style="flex:0 0 240px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.label)}</span>
+        <span style="position:relative;flex:1;height:14px;background:#EFF5F8;border-radius:7px">
+          ${now>t0&&now<t1?`<i style="position:absolute;left:${pct(now)}%;top:0;bottom:0;width:2px;background:#B3261E;opacity:.4"></i>`:""}
+          <i style="position:absolute;left:${pct(new Date(x.date).getTime())}%;top:1px;width:12px;height:12px;transform:translateX(-6px) rotate(45deg);background:${STC[x.st]};border-radius:2px" title="${esc(x.date)}"></i>
+        </span>
+        <span style="flex:0 0 86px;font-size:11px;color:var(--muted)">${esc(x.date)}</span>
+      </div>`).join("")}
+    </div></div>`;
+}
 function budgetHtml(p,mine){
   const ops=isOps(),canEdit=ops||(me&&p.pm_id===me.id);
   const buds=pbud.filter(b=>b.project_id===p.id);
@@ -4157,6 +4431,79 @@ const PM_LIB=[
   ["PM-F-19 Client Satisfaction Survey.docx","PM-F-19 · Client Satisfaction Survey"],
   ["PM-F-20 Consultant Evaluation Form.docx","PM-F-20 · Consultant Evaluation Form"],
   ["PM-F-21 Consultant Survey.docx","PM-F-21 · Consultant Survey"]]]];
+const PM_FLOW=[
+ ["Throughout the project",
+  ["tracker"],
+  []],
+ ["01 · Initiation — getting cleared to start",
+  ["newproject","projinfo","stakeholdermap","scopework"],
+  [["PM-F-04 Kick-off Presentation","pm/PM-F-04 Kick-off Presentation.pptx"]]],
+ ["02 · Planning — scope, budget & schedule",
+  ["gapanalysis","swot"],
+  [["PM-F-07 Project Budget & LOE (live panel on the project page)","pm/PM-F-07 Project Budget & LOE.xlsx"],
+   ["PM-F-08 Milestone Tracker (live milestones on the project page)","pm/PM-F-08 Milestone Tracker.xlsx"],
+   ["PM-F-09 Risk Register (live Issue / concern cycle)","pm/PM-F-09 Risk Register.xlsx"],
+   ["PM-F-10a RACI — Programmes","pm/PM-F-10a RACI Matrix - Programmes.xlsx"],
+   ["PM-F-10b RACI — Studies","pm/PM-F-10b RACI Matrix - Studies.xlsx"]]],
+ ["03 · Execution — delivering the plan",
+  ["meetingagenda","mom","qachecklist","invoicerequest","payment"],
+  [["PM-F-13 Deliverable Report (report template)","pm/PM-F-13 Deliverable Report.docx"],
+   ["EcoConsult Invoice Template","EcoConsult Invoice Template.docx"]]],
+ ["04 · Monitoring & Control — the five focus areas",
+  ["progressreport","riskreport"],
+  [["PM-F-16 Consultant Timesheet","pm/PM-F-16 Consultant Timesheet.xlsx"]]],
+ ["05 · Closure — finishing properly",
+  ["closeout","lessons","consultanteval","refletter"],
+  [["PM-F-17 Project Closure Form","pm/PM-F-17 Project Closure Form.docx"],
+   ["PM-F-19 Client Satisfaction Survey","pm/PM-F-19 Client Satisfaction Survey.docx"],
+   ["PM-F-21 Consultant Survey","pm/PM-F-21 Consultant Survey.docx"]]]];
+function pmFlowSections(){
+  return PM_FLOW.map(([ph,liveKeys,tpls],pi)=>{
+    const vis2=liveKeys.filter(k=>FORMS[k]&&(!FORMS[k].only||!me||FORMS[k].only.includes(me.id)||isOps()));
+    const cards=vis2.map(k=>{const f=FORMS[k];
+        return `<button type="button" class="card" data-form="${k}"><h3>${esc(f.title)}<span class="infodot" aria-hidden="true">i</span></h3><span class="tip">${f.route}</span></button>`;}).join("");
+    const links=tpls.map(([l,p])=>`<a href="templates/${p.split("/").map(encodeURIComponent).join("/")}" download style="display:inline-block;margin:2px 14px 2px 0;font-size:12.5px;text-decoration:none;color:var(--ink)">⬇ ${esc(l)}</a>`).join("");
+    const closed=pi>1;
+    return `<section class="module pmphase${closed?" closed":""}"><h2 data-modtog>${esc(ph)}<span class="modcount">${closed?"▸":"▾"} ${vis2.length} form${vis2.length===1?"":"s"}</span></h2><div class="cards">${cards}
+      ${links?`<div style="grid-column:1/-1;margin:-4px 0 2px">${links}</div>`:""}</div></section>`;
+  }).join("")+`<section class="module pmphase closed"><h2 data-modtog>PM Manual templates — the full set, by phase<span class="modcount">▸ 26 files</span></h2><div class="cards">${pmLibraryHtml()}</div></section>`;
+}
+const BD_FLOW=[
+ ["Considering the opportunity — BD scans centrally",
+  [],
+  [["Tendering & procurement websites — where BD looks","bd/Tendering and Procurement Websites.docx"],
+   ["Opportunity Screening & Proposal Process — the 7 steps","bd/ECO Opportunity Screening and Proposal Process.docx"]]],
+ ["Go / No-Go — screen before you commit",
+  ["gonogo"],
+  [["BD Decision Matrix — score the opportunity","bd/ECO BD Decision Matrix.xlsx"]]],
+ ["Registration — PR code & folder",
+  ["bdregister"],
+  []],
+ ["In preparation — inputs, deadlines & drafting",
+  ["bdinputs"],
+  [["Financial Proposal Template","bd/ECO Financial Proposal Template.xlsx"],
+   ["Letter of Intent Template","bd/ECO Letter of Intent Template.docx"],
+   ["Teaming Agreement Template","bd/ECO Teaming Agreement Template.docx"],
+   ["NDA Template","bd/NDA Template.docx"]]],
+ ["Review, pricing & submission",
+  ["bdsubmit"],
+  []],
+ ["Follow-up & award — won or lost",
+  ["newproject"],
+  []]];
+function bdFlowSections(){
+  return BD_FLOW.map(([ph,liveKeys,tpls],pi)=>{
+    const vis2=liveKeys.filter(k=>FORMS[k]&&(!FORMS[k].only||!me||FORMS[k].only.includes(me.id)||isOps()));
+    const cards=vis2.map(k=>{const f=FORMS[k];
+        return `<button type="button" class="card" data-form="${k}"><h3>${esc(f.title)}<span class="infodot" aria-hidden="true">i</span></h3><span class="tip">${f.route}</span></button>`;}).join("");
+    const links=tpls.map(([l,p])=>`<a href="templates/${p.split("/").map(encodeURIComponent).join("/")}" download style="display:inline-block;margin:2px 14px 2px 0;font-size:12.5px;text-decoration:none;color:var(--ink)">\u2b07 ${esc(l)}</a>`).join("");
+    const note=pi===0?`<p class="meta" style="grid-column:1/-1;margin:0">BD identifies opportunities centrally — one register, no duplicate chasing. Spot one yourself? Run the Go / No-Go below.</p>`
+      :pi===5?`<p class="meta" style="grid-column:1/-1;margin:0"><b>Won</b> \u2192 F&amp;O opens the project code and folder (New project form) and the BD tracker links PR code \u2194 project code. <b>Lost</b> \u2192 the result and lessons stay in the tracker.</p>`:"";
+    const closed=pi>1;
+    return `<section class="module bdphase${closed?" closed":""}"><h2 data-modtog>${esc(ph)}<span class="modcount">${closed?"\u25b8":"\u25be"} ${vis2.length?vis2.length+" form"+(vis2.length===1?"":"s"):"guidance"}</span></h2><div class="cards">${note}${cards}
+      ${links?`<div style="grid-column:1/-1;margin:-4px 0 2px">${links}</div>`:""}</div></section>`;
+  }).join("");
+}
 function pmLibraryHtml(){
   return `<div style="grid-column:1/-1;border-top:1px dashed var(--line);margin-top:10px;padding-top:10px">
     <b style="font-size:13px;color:var(--navy)">PM Manual templates — the full set, by phase</b>
@@ -4278,17 +4625,19 @@ function renderProjPage(){
       <label class="f">Export / Local<select id="pe-exp"><option value=""></option>${["Local","Export","Local - Taxable"].map(o=>`<option ${p.export_local===o?"selected":""}>${o}</option>`).join("")}</select></label>
       <label class="f">Sales tax<select id="pe-tax"><option value=""></option>${["Exempted","Exempt","0%","16%","Export","Taxable"].map(o=>`<option ${p.tax_status===o?"selected":""}>${o}</option>`).join("")}</select></label>
       <label class="f">WHT<select id="pe-wht"><option value=""></option>${["Subject to WHT","Zero WHT"].map(o=>`<option ${p.wht===o?"selected":""}>${o}</option>`).join("")}</select></label>
-      <label class="f">Department<select id="pe-dept"><option value=""></option>${["E&S Advisory and Assessments","Economic Growth & Climate","ESG & Corporate Sustainability","Management"].map(d=>`<option ${p.department===d?"selected":""}>${d}</option>`).join("")}</select></label>
-      <label class="f full">Project folder link (SharePoint)<input id="pe-folder" value="${esc(p.folder_url||"")}" placeholder="https://ecoconsjo.sharepoint.com/sites/ECOConsultTeam/…"></label>
+      <label class="f">Department<select id="pe-dept"><option value=""></option>${["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","Management"].map(d=>`<option ${p.department===d?"selected":""}>${d}</option>`).join("")}</select></label>
+      <label class="f full">Project folder link (SharePoint)<input id="pe-folder" value="${esc(p.folder_url||"")}" placeholder="https://ecoconsjo.sharepoint.com/sites/ECOConsultTeam/…"><span class="mailnote">Folder name per PM-G-02: <b>[Year]-[Code]-[Type]-[Name]-[Location]</b>, e.g. 2026-2614-Study-Water Audit-Amman — with the standard Studies / Programmes sub-folders.</span></label>
     </div>
     <div class="formfoot"><button type="button" class="btn primary small" data-pesave="${p.id}">Save project details</button><span class="okmsg" id="peok" hidden>Saved.</span><span class="err" id="peerr" hidden></span></div></div>`:""}
   ${posHtml(p)}
+  ${ganttHtml(p)}
   ${finSection(p,["Client"],"Client invoicing — main contract","Client")}
   ${finSection(p,["Subcontractor","Consultant"],"Subcontractors &amp; consultants","Sub")}
   ${loeHtml(p)}
   ${budgetHtml(p,mine)}
   ${expHtml(p,mine)}
   <div class="panel"><h3>Project documents</h3>
+    <p class="mailnote" style="margin-top:6px">Name files per <a href="templates/pm/PM-G-02%20Folder%20%26%20File%20Naming%20Standard.xlsx" download><b>PM-G-02</b></a>: <b>[Project Code]-[Template Code]-[Short title]-[YYYYMMDD]</b> · drafts -v0.1, issued -v1.0 · dates YYYYMMDD · hyphens, no special characters.</p>
     ${files.length?`<div>${files.map(f=>`<button type="button" class="btn small" data-file="${esc(f.path)}" style="margin:0 6px 6px 0">${esc(f.label?f.label+" — ":"")}${esc(f.name)}</button>`).join("")}</div>`:`<p class="meta">No documents yet.</p>`}
     ${canTouch?`<div class="actions"><input id="pf-label" placeholder="Label (e.g. Signed contract, Invoicing workbook)" style="flex:1 1 180px">
       <input id="pf-file" type="file" style="flex:2 1 200px;width:auto;border:none">
@@ -4493,15 +4842,15 @@ function renderBD(){
   const el=$("bd-list");if(!el)return;
   const nb=$("nav-bd");if(nb)nb.hidden=!canBD();
   if(!canBD()){el.innerHTML="";return;}
-  const ACTIVE=["Considering","Proposal in preparation","Submitted - pending result"];
+  const ACTIVE=["Considering the opportunity","Go / No-Go","In preparation","Review & Pricing","Submission"];
   const pipeVal=bdopps.filter(o=>ACTIVE.includes(o.status)).reduce((t,o)=>t+(+o.eco_share_jod||0),0);
   const cnt=st=>bdopps.filter(o=>o.status===st).length;
   $("bd-tiles").innerHTML=`<span>Active pipeline: <b>${pipeVal.toLocaleString("en-US")} JOD</b></span>
-    <span>Considering: <b>${cnt("Considering")}</b></span><span>In preparation: <b>${cnt("Proposal in preparation")}</b></span>
-    <span>Awaiting result: <b>${cnt("Submitted - pending result")}</b></span><span>Won: <b>${cnt("Won")}</b></span><span>Lost: <b>${cnt("Lost")}</b></span>`;
+    <span>Considering: <b>${cnt("Considering the opportunity")}</b></span><span>Go / No-Go: <b>${cnt("Go / No-Go")}</b></span><span>In preparation: <b>${cnt("In preparation")}</b></span>
+    <span>Review &amp; Pricing: <b>${cnt("Review & Pricing")}</b></span><span>Submitted: <b>${cnt("Submission")}</b></span><span>Won: <b>${cnt("Won")}</b></span><span>Lost: <b>${cnt("Lost")}</b></span>`;
   const f=$("bd-f").value,q=($("bd-q").value||"").toLowerCase();
-  const stc={"Considering":"st-in_review","Proposal in preparation":"st-pending_manager","Submitted - pending result":"st-submitted","Won":"st-approved","Lost":"st-rejected","Cancelled":"st-completed","Not pursuing":"st-completed"};
-  const days=o=>{if(!o.closing_date||!ACTIVE.slice(0,2).includes(o.status))return "";
+  const stc={"Considering the opportunity":"st-in_review","Go / No-Go":"st-in_review","In preparation":"st-pending_manager","Review & Pricing":"st-pending_manager","Submission":"st-submitted","Won":"st-approved","Lost":"st-rejected","Cancelled":"st-completed","Not pursuing":"st-completed"};
+  const days=o=>{if(!o.closing_date||!ACTIVE.slice(0,4).includes(o.status))return "";
     const d=Math.round((new Date(o.closing_date).getTime()-Date.now())/86400000);
     return `<span class="chip ${d<0?"st-rejected":d<=7?"st-pending_manager":"st-chip"}" style="margin-left:6px">${d<0?"closed":d+"d left"}</span>`;};
   const fil=bdopps.filter(o=>(!f||o.status===f)&&(!q||((o.ref||"")+" "+(o.name||"")+" "+(o.donor||"")+" "+(o.country||"")+" "+(o.sector||"")).toLowerCase().includes(q)));
@@ -4514,7 +4863,7 @@ function renderBD(){
       ${o.eco_share_jod?`<span class="by"><b>${(+o.eco_share_jod).toLocaleString("en-US")} JOD</b></span>`:""}
       <span class="chip ${stc[o.status]||"st-in_review"}">${esc(o.status)}</span>${days(o)}</div>
       ${open?`<div class="req-body"><div class="fields">
-        <label class="f">Status<select data-bdf="${o.id}|status">${["Considering","Proposal in preparation","Submitted - pending result","Won","Lost","Cancelled","Not pursuing"].map(x=>`<option ${o.status===x?"selected":""}>${x}</option>`).join("")}</select></label>
+        <label class="f">Status<select data-bdf="${o.id}|status">${["Considering the opportunity","Go / No-Go","In preparation","Review & Pricing","Submission","Won","Lost","Cancelled","Not pursuing"].map(x=>`<option ${o.status===x?"selected":""}>${x}</option>`).join("")}</select></label>
         ${F("our_role","Our role")}${F("tender_no","Tender / RFP no.")}${F("partners","Partners")}
         ${F("closing_date","Closing date","date")}${F("submission_date","Submission date","date")}
         ${F("est_value","Estimated value (as stated)")}${F("eco_share_jod","Est. EcoConsult share (JOD)","num")}
@@ -4530,7 +4879,7 @@ const seeAllProjects=()=>canTrk()||isOps();
 function renderDb(){
   renderDbForms();
   const pf=$("proj-f").value,pq=($("proj-q").value||"").toLowerCase();
-  const DEPTS=["E&S Advisory and Assessments","Economic Growth & Climate","ESG & Corporate Sustainability","Management"];
+  const DEPTS=["Environmental & Social (E&S) Advisory","Economic Growth & Climate","ESG Advisory","Management"];
   const vis=seeAllProjects()?projects:projects.filter(myProject);
   const fil=vis.filter(p=>(!pf||p.status===pf)&&(!pq||(p.name+" "+(p.client||"")+" "+(p.code||"")+" "+(p.department||"")).toLowerCase().includes(pq)));
   const groups=[...DEPTS.filter(d=>fil.some(p=>p.department===d)).map(d=>[d,fil.filter(p=>p.department===d)]),
@@ -4794,7 +5143,7 @@ function renderStaff(){
   $("staff-list").innerHTML=depts.map(d=>{
     const rows=act.filter(p=>(p.dept||"Other")===d);
     return `<h4 class="depthead">${esc(d)}</h4><table><thead><tr><th>Name</th><th>Email</th><th>Ext.</th><th>Mobile</th></tr></thead><tbody>${
-      rows.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.email)}</td><td>${esc(p.extension||"")}</td><td>${esc(p.mobile||"")}</td></tr>`).join("")}</tbody></table>`;
+      rows.map(p=>`<tr><td>${esc(p.name)}</td><td>${/@no-email\.local$/.test(p.email||"")?"—":esc(p.email)}</td><td>${esc(p.extension||"")}</td><td>${esc(p.mobile||"")}</td></tr>`).join("")}</tbody></table>`;
   }).join("");
   const oc=$("orgchart");if(oc)oc.closest(".panel").hidden=true;
 }
