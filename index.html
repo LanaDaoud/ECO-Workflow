@@ -264,9 +264,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
   .dbbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:-6px 0 12px;-webkit-overflow-scrolling:touch;}
 }
 [hidden]{display:none!important}
-#dash{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-#dash-panels{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:22px;align-items:start;}
-@media(max-width:900px){#dash-panels{grid-template-columns:1fr;}}
+#dash{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px;}.homesep{border:0;border-top:1px solid var(--line);margin:6px 0 14px;}.homesec{margin:0 0 12px;font:700 12px "Aptos","Segoe UI Variable","Segoe UI",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--bright);}
+#dash-panels{display:flex;flex-direction:column;gap:16px;margin-top:22px;}#dash-panels .prow{display:flex;gap:16px;align-items:stretch;}#dash-panels .prow .panel{flex:1;min-width:0;}
+@media(max-width:900px){#dash-panels .prow{flex-direction:column;}}
 #dash-panels .panel{margin-bottom:0;}
 .newsitem{padding:10px 0;border-top:1px solid var(--soft);}
 .newsitem:first-child{border-top:none;}
@@ -277,17 +277,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .homerow:first-child{border-top:none;}
 .homerow b{font-size:12.5px;color:var(--ink);font-weight:600;}
 :root{--fresh:#ED7D31;}
-#dash-mods{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin:0 0 14px;}
+#dash-mods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 18px;}
 #dash-mods button{appearance:none;border:1px solid var(--line);border-bottom:3px solid transparent;background:var(--panel);cursor:pointer;padding:0;text-align:center;font:400 12px "Aptos","Segoe UI",system-ui,sans-serif;transition:border-color .15s,transform .12s;display:flex;flex-direction:column;}
 #dash-mods button:hover{border-bottom-color:var(--fresh);transform:translateY(-2px);}
-#dash-mods .mh{display:block;padding:13px 10px;font-weight:700;font-size:15.5px;line-height:1.25;font-family:"Aptos","Segoe UI",system-ui,sans-serif;}
-#dash-mods .mb{display:block;padding:9px 10px 11px;color:var(--muted);font-size:11.5px;line-height:1.45;}
-#refband{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#082332;border-top:3px solid var(--fresh);color:#CFE4EC;padding:12px 18px;margin:0 0 18px;}
-#refband b{color:#FBFDFD;font-size:13px;}
-#refband a{color:#8FC2D1;text-decoration:none;font-size:12.5px;cursor:pointer;}
+#dash-mods .mh{display:block;padding:22px 14px;font-weight:700;font-size:19px;line-height:1.25;font-family:"Aptos","Segoe UI",system-ui,sans-serif;}
+#dash-mods .mb{display:block;padding:12px 14px 15px;color:var(--muted);font-size:13px;line-height:1.5;}
+#refband{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;background:#082332;border-top:3px solid var(--fresh);color:#CFE4EC;padding:10px 16px;margin:0 0 16px;}
+#refband b{color:#FBFDFD;font-size:12px;}
+#refband a{color:#8FC2D1;text-decoration:none;font-size:12px;cursor:pointer;}
 #refband a:hover{color:var(--fresh);}
 #refband .sep{opacity:.35;}
-@media(max-width:900px){#dash-mods{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:900px){#dash-mods{grid-template-columns:1fr 1fr;}#dash{grid-template-columns:1fr 1fr;}}
 #dash-quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
 #dash-quick button{appearance:none;background:var(--panel);border:1px solid var(--line);padding:9px 18px;font:600 13px "Aptos","Segoe UI",system-ui,sans-serif;color:var(--muted);cursor:pointer;}
 #dash-quick button:hover{border-color:var(--bright);color:var(--ink);}
@@ -296,10 +296,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 #subnav button,#subnav a{appearance:none;background:var(--soft);border:1px solid var(--line);padding:7px 15px;font:600 12.5px "Aptos","Segoe UI",system-ui,sans-serif;color:var(--muted);cursor:pointer;text-decoration:none;}
 #subnav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
 nav.tabs .homebtn{background:var(--sidebg);color:#cfe1ea;border-color:var(--sidebg);}
-.dtile{appearance:none;text-align:left;background:var(--panel);border:1px solid var(--line);padding:26px 24px 22px;cursor:pointer;box-shadow:0 1px 3px rgba(4,17,25,.07);font:inherit;color:var(--ink);}
-.dtile h3{margin:14px 0 6px;font-size:19px;color:var(--navy);}
-.dtile p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;}
-.dtile .dic{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--chip-info);color:var(--accent);font-size:22px;font-weight:700;}
+.dtile{appearance:none;text-align:left;background:var(--panel);border:1px solid var(--line);padding:8px 12px;cursor:pointer;box-shadow:0 1px 3px rgba(4,17,25,.07);font:inherit;color:var(--ink);display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;}
+.dtile h3{margin:0;font-size:13px;color:var(--navy);grid-column:2;grid-row:1;}
+.dtile p{margin:0;color:var(--muted);font-size:10.5px;line-height:1.35;grid-column:2;grid-row:2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;}
+.dtile .dic{width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:var(--chip-info);color:var(--accent);font-size:13px;font-weight:700;grid-column:1;grid-row:1/3;}.dtile .dic svg{width:14px;height:14px;}
 .dtile:hover{border-color:var(--bright);}
 .dtile.wide{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:18px 24px;}
 .dtile.wide h3{margin:0 0 3px;}
@@ -473,14 +473,6 @@ button,.btn,nav.tabs button,.dbbar button,.dbbar a.extdb,.side button,.side a.ex
 
   <section id="view-home" hidden>
     <h2 id="dash-greet" style="margin:4px 0 18px;font-size:22px"></h2>
-    <div id="dash-mods">
-      <button type="button" data-gomod="projects"><span class="mh" style="background:#009EB9;color:#FBFDFD"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 7px"><path fill-rule="evenodd" d="M2 5a1 1 0 0 1 1-1h6l2 2h10a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z"/></svg>Projects</span><span class="mb">Opening · invoices · payments · completion</span></button>
-      <button type="button" data-gomod="proposals"><span class="mh" style="background:#0F4563;color:#FBFDFD"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 7px"><path fill-rule="evenodd" d="M3 3h2v16h16v2H3V3zm15.6 3L21 7.5 14.5 16l-3-3-3.6 3.8L6.4 15l5.1-5.4 3 3L18.6 6z"/></svg>Proposals &amp; BD</span><span class="mb">Pipeline — considering to won / lost</span></button>
-      <button type="button" data-gomod="procurement"><span class="mh" style="background:#082332;color:#FBFDFD"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 7px"><path fill-rule="evenodd" d="M2 2h3.6l.9 3H22l-2.6 9.5H8.2L6 6.5 5 4H2V2zm7.5 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm10 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg>Procurement &amp; third party</span><span class="mb">PR / TOR · due diligence · agreements</span></button>
-      <button type="button" data-gomod="admin"><span class="mh" style="background:#8FC2D1;color:#082332"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 7px"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4V2zM4 9v11h16V9H4zm3 3h3v3H7v-3z"/></svg>Admin &amp; logistics</span><span class="mb">Events · transport · everyday requests</span></button>
-      <button type="button" data-gomod="hr"><span class="mh" style="background:#0B2A3C;color:#FBFDFD"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 7px"><path fill-rule="evenodd" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7.5 .5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a7 7 0 0 1 14 0v1H2v-1zm16 1a9 9 0 0 0-2.5-6.2A5.5 5.5 0 0 1 22 20v1h-4z"/></svg>HR &amp; recruitment</span><span class="mb">Leave · timesheet · onboarding · interns</span></button>
-      <button type="button" data-gomod="communications"><span class="mh" style="background:#ED7D31;color:#082332"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 7px"><path fill-rule="evenodd" d="M20 3v14l-6-3H7a2 2 0 0 1-2-2v-1H3V9h2V8a2 2 0 0 1 2-2h7l6-3zM6.5 18h3l1 4h-3l-1-4z"/></svg>Communications</span><span class="mb">Marketing material · newsletters · factsheets</span></button>
-    </div>
     <div id="refband">
       <b><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><path fill-rule="evenodd" d="M12 2c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zm8 5.5V12c0 1.7-3.6 3-8 3s-8-1.3-8-3V7.5C5.7 8.9 8.9 9.5 12 9.5s6.3-.6 8-2zm0 6.5v5c0 1.7-3.6 3-8 3s-8-1.3-8-3v-5c1.7 1.4 4.9 2 8 2s6.3-.6 8-2z"/></svg>Databases</b>
       <a data-goview="projects">Projects</a>
@@ -500,20 +492,20 @@ button,.btn,nav.tabs button,.dbbar button,.dbbar a.extdb,.side button,.side a.ex
     <div id="dash">
       <button type="button" class="dtile" data-goview="mine"><span class="dic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 11h8v2H8v-2zm0 4h8v2H8v-2z"/></svg></span><h3>My requests</h3><p id="dash-mine">Track everything you submitted, with live status.</p></button>
       <button type="button" class="dtile" data-goview="appr" id="dash-t-appr" hidden><span class="dic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.6 14.3-4.2-4.2 1.6-1.6 2.6 2.6 5.8-5.8 1.6 1.6-7.4 7.4z"/></svg></span><h3>Approvals</h3><p id="dash-appr">Nothing waiting for you.</p></button>
-      <button type="button" class="dtile" data-goview="myhr"><span class="dic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 5a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5zm5.5 6a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM4 17a4.2 4.2 0 0 1 7 0v1H4v-1zm9-7h7v2h-7v-2zm0 4h7v2h-7v-2z"/></svg></span><h3>My HR</h3><p>Your profile, attendance, timesheet and personal documents.</p></button>
-      <button type="button" class="dtile" data-goview="comms"><span class="dic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M20 3v14l-6-3H7a2 2 0 0 1-2-2v-1H3V9h2V8a2 2 0 0 1 2-2h7l6-3zM6.5 18h3l1 4h-3l-1-4z"/></svg></span><h3>Communications</h3><p>Marketing material · presentations · profiles · newsletters · factsheets.</p></button>
       <button type="button" class="dtile" data-goview="queue"><span class="dic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7.5 .5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a7 7 0 0 1 14 0v1H2v-1zm16 1a9 9 0 0 0-2.5-6.2A5.5 5.5 0 0 1 22 20v1h-4z"/></svg></span><h3>Team queue</h3><p id="dash-queue">Requests across the team.</p></button>
     </div>
+    <hr class="homesep">
+    <h3 class="homesec">Work Sections</h3>
+    <div id="dash-mods">
+      <button type="button" data-gomod="projects"><span class="mh" style="background:#009EB9;color:#FBFDFD"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 9px"><path fill-rule="evenodd" d="M2 5a1 1 0 0 1 1-1h6l2 2h10a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z"/></svg>Projects</span><span class="mb">Opening · invoices · payments · completion</span></button>
+      <button type="button" data-gomod="proposals"><span class="mh" style="background:#0F4563;color:#FBFDFD"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 9px"><path fill-rule="evenodd" d="M3 3h2v16h16v2H3V3zm15.6 3L21 7.5 14.5 16l-3-3-3.6 3.8L6.4 15l5.1-5.4 3 3L18.6 6z"/></svg>Proposals &amp; BD</span><span class="mb">Pipeline — considering to won / lost</span></button>
+      <button type="button" data-gomod="procurement"><span class="mh" style="background:#082332;color:#FBFDFD"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 9px"><path fill-rule="evenodd" d="M2 2h3.6l.9 3H22l-2.6 9.5H8.2L6 6.5 5 4H2V2zm7.5 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm10 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg>Procurement &amp; third party</span><span class="mb">PR / TOR · due diligence · agreements</span></button>
+      <button type="button" data-gomod="admin"><span class="mh" style="background:#8FC2D1;color:#082332"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 9px"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4V2zM4 9v11h16V9H4zm3 3h3v3H7v-3z"/></svg>Admin &amp; logistics</span><span class="mb">Events · transport · everyday requests</span></button>
+      <button type="button" data-gomod="hr"><span class="mh" style="background:#0B2A3C;color:#FBFDFD"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 9px"><path fill-rule="evenodd" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7.5 .5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a7 7 0 0 1 14 0v1H2v-1zm16 1a9 9 0 0 0-2.5-6.2A5.5 5.5 0 0 1 22 20v1h-4z"/></svg>People and Culture</span><span class="mb">Leave · timesheet · onboarding · interns</span></button>
+      <button type="button" data-gomod="communications"><span class="mh" style="background:#ED7D31;color:#082332"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto 9px"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>Communications</span><span class="mb">Marketing material · newsletters · factsheets</span></button>
+    </div>
     <div id="dash-panels">
-      <div class="panel" id="news-panel">
-        <h3 style="margin-top:0">News &amp; announcements</h3>
-        <div id="news-add" hidden>
-          <textarea id="news-body" placeholder="Write an announcement…" style="min-height:52px"></textarea>
-          <div class="actions" style="margin-top:6px"><button class="btn primary small" id="news-post">Post</button><span class="err" id="news-err" hidden></span></div>
-        </div>
-        <div id="news-list"></div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      <div class="prow">
         <div class="panel" style="margin:0">
           <h3 style="margin-top:0">My projects</h3>
           <div id="myproj-list"></div>
@@ -522,6 +514,16 @@ button,.btn,nav.tabs button,.dbbar button,.dbbar a.extdb,.side button,.side a.ex
           <h3 style="margin-top:0">My proposals — active pipeline</h3>
           <div id="myprop-list"></div>
         </div>
+      </div>
+      <div class="prow">
+        <div class="panel" id="news-panel" style="margin:0">
+        <h3 style="margin-top:0">News &amp; announcements</h3>
+        <div id="news-add" hidden>
+          <textarea id="news-body" placeholder="Write an announcement…" style="min-height:52px"></textarea>
+          <div class="actions" style="margin-top:6px"><button class="btn primary small" id="news-post">Post</button><span class="err" id="news-err" hidden></span></div>
+        </div>
+        <div id="news-list"></div>
+      </div>
         <div class="panel" id="fb-panel" style="margin:0">
           <h3 style="margin-top:0">Feedback &amp; ideas</h3>
           <p class="meta" style="margin:0 0 8px">Help us improve EcoConsult Workflow Portal — what should we customize, improve or develop next?</p>
@@ -531,6 +533,7 @@ button,.btn,nav.tabs button,.dbbar button,.dbbar a.extdb,.side button,.side a.ex
         </div>
       </div>
     </div>
+    <h3 class="homesec" style="margin-top:20px">Shortcuts</h3>
     <div id="dash-quick">
       <button data-goview="myhr" data-scrollts="1" style="border-color:var(--teal,#009EB9);color:var(--accent);font-weight:700">⏱ My timesheet</button><button data-goform="leave">🏖 Request leave</button><button data-goform="meetingroom">🏠 Book a meeting room</button><button data-goform="transport">🚗 Transport</button><button data-goform="itissue">🖥 IT issue</button><button data-goview="calendar">Calendar</button><button data-goview="staff">Staff</button><button data-goview="interns">Interns</button><button data-goview="help">Help me</button><button data-goview="settings" id="dash-settings" hidden>Settings</button>
     </div>
@@ -570,7 +573,7 @@ button,.btn,nav.tabs button,.dbbar button,.dbbar a.extdb,.side button,.side a.ex
     <div id="projpage" hidden></div>
     <div id="projmain">
     <div class="sp"><a class="btn small" target="_blank" rel="noopener" href="https://ecoconsjo.sharepoint.com/sites/ECOConsultTeam/Database/Forms/AllItems.aspx?id=%2Fsites%2FECOConsultTeam%2FDatabase%2FProjects%20Database%20and%20Forms">Open the SharePoint Projects Database ↗</a></div>
-    <div class="panel"><h3>Add a project</h3><div class="fields" id="proj-form"></div>
+    <div class="panel" id="proj-addpanel" hidden><h3>Add a project</h3><div class="fields" id="proj-form"></div>
       <div class="formfoot"><button class="btn primary" id="proj-add">Add project</button><span class="err" id="proj-err" hidden></span></div></div>
     <div class="filters"><select id="proj-f"><option value="">All statuses</option><option value="ongoing">Ongoing</option><option value="completed">Completed</option><option value="on_hold">On hold</option><option value="cancelled">Cancelled</option></select>
       <input id="proj-q" placeholder="Search projects…"></div>
@@ -634,7 +637,8 @@ button,.btn,nav.tabs button,.dbbar button,.dbbar a.extdb,.side button,.side a.ex
         <button class="btn small" id="bd-dl">Export to Excel (CSV)</button>
       </div>
       <div class="list" id="bd-list"></div></div>
-    <div class="panel"><h3>Add an opportunity</h3>
+    <div class="panel"><p class="meta" style="margin:0">Opportunities enter the pipeline through the <b>Go / No-Go assessment</b> and <b>Register opportunity</b> forms (Proposals &amp; BD on the home page) — registration adds the row here automatically with its PR code.</p></div>
+    <div class="panel" hidden><h3>Add an opportunity</h3>
       <div class="fields">
         <label class="f">Opportunity name<input id="bda-name"></label>
         <label class="f">Donor / funding source<input id="bda-donor"></label>
@@ -1001,7 +1005,7 @@ function updateLeaveDef(){
 }
 const FORMS={
   duediligence:{prefix:"TPDD",title:"Third-party nomination — due diligence",
-    route:"Line manager → <b>Operations</b> run the due-diligence cycle; <b>Lana Daoud</b> approves; register updated for 12 months.",
+    route:"Line manager → the <b>Procurement &amp; Admin unit (Nelly / Karmel)</b> run the due-diligence cycle; the <b>Finance &amp; Admin Director</b> approves; register updated for 12 months.",
     hint:"Per third party, once a year. Tier 2 from USD 50,000 expected annual value, multi-year/framework agreements, handling funds, sub-subcontracting or high-risk contexts (Manual v1.1 §1.3).",
     fields:[{k:"thirdParty",l:"Third party (exact legal name)",req:1},{k:"tpType",l:"Type",t:"select",opts:["Company","Individual consultant"]},
       {k:"cycle",l:"Cycle",t:"select",opts:["New onboarding","Annual renewal","Lapsed > 6 months (re-onboarding)"]},
@@ -1009,7 +1013,7 @@ const FORMS={
       {k:"country",l:"Country of registration / residence",t:"countrysel"},{k:"services",l:"Services / technical scope",t:"textarea",req:1,full:1},
       {k:"notes",l:"Notes",t:"textarea",full:1}]},
   agreement:{prefix:"Agreement",title:"Agreement request — consultant / subcontractor / supplier",direct:1,
-    route:"Direct to the <b>Finance & Admin Director</b> for template review and execution; countersigned copy due back within 7 days. No work before execution.",
+    route:"Direct to the <b>Procurement &amp; Admin unit (Nelly / Karmel)</b> for template review and execution; countersigned copy due back within 7 days. No work before execution.",
     hint:"Consultancy or subcontracting of ANY value requires a Consultancy Agreement. POs only for goods/simple services under USD 5,000 — never split purchases. Complete [●] placeholders; don't amend standard clauses.",
     fields:[{k:"agrType",l:"Agreement type",t:"select",opts:["Consultancy Agreement – Fixed Fee – Individual","Consultancy Agreement – Fixed Fee – Company","Consultancy Agreement – Time-Based – Individual","Consultancy Agreement – Time-Based – Company","Purchase Order (goods / simple services < USD 5,000)","Amendment Annex"]},
       {k:"counterparty",l:"Counterparty (Approved Third-Party Register)",t:"register",req:1},
@@ -1561,8 +1565,8 @@ const CYCLES={
 ["PO / contract executed by the Admin & Procurement Senior Specialist — signed by the Finance & Admin Director up to 5,000 JOD, by the CEO above","approved"],
 ["Goods / services received — all parties involved sign on receipt and condition","approved"],
 ["Invoice validated by the Senior Specialist's signature, verified by the Finance & Admin Director, passed to Accounting — closed","completed"]],
-  duediligence:[["You nominate the third party","pending_manager"],["Your line manager approves","pending_manager"],["Operations run the due-diligence checks","in_review"],["Lana Daoud approves — the third party joins the register for 12 months","approved"],["Register updated; contracts and payments unlocked","completed"]],
-  agreement:[["You submit — straight to the Finance & Admin Director","submitted"],["Template prepared and reviewed; no standard clauses amended","in_review"],["Signed — in ink or through the e-signature link: the counterparty reads the contract online, draws the signature, and it is recorded with date, time and the document fingerprint; countersigned copy back within 7 days — no work before execution","approved"],["Filed — work may start","completed"]],
+  duediligence:[["You nominate the third party","pending_manager"],["Your line manager approves","pending_manager"],["The Procurement & Admin unit (Nelly / Karmel) run the due-diligence checks","in_review"],["The Finance & Admin Director approves — the third party joins the register for 12 months","approved"],["Register updated; contracts and payments unlocked","completed"]],
+  agreement:[["You submit — straight to the Procurement & Admin unit (Nelly / Karmel)","submitted"],["Template prepared and reviewed; no standard clauses amended","in_review"],["Signed — in ink or through the e-signature link: the counterparty reads the contract online, draws the signature, and it is recorded with date, time and the document fingerprint; countersigned copy back within 7 days — no work before execution","approved"],["Filed — work may start","completed"]],
   invoicerequest:[["You submit once the milestone is completed and accepted","submitted"],["Maysoon / Tala prepare the invoice — within 1 working day","in_review"],["Finance & Admin Manager approves","pending_manager"],["Finance & Admin Director approves","pending_manager"],["Invoice issued — JoFotara invoice attached to this request, then sent to the client with the EcoConsult payment link / uploaded to the client portal","approved"],["The client confirms the transfer on the payment page — value date, amount and SWIFT copy land on the request — payment received and recorded; monthly follow-up until then","completed"]],
   payment:[["You submit with the invoice details","submitted"],["Your line manager (PM) verifies the deliverables","pending_manager"],["Maysoon / Tala verify the invoice, contract and register — within 1 working day","in_review"],["Finance & Admin Manager approves","pending_manager"],["Finance & Admin Director approves","pending_manager"],["Paid per the Delegation of Authority, withholding per Jordanian law","approved"],["Recorded and filed","completed"]],
   riskreport:[["You submit — straight to the management representative","submitted"],["Reviewed by the Management Representative with the Department Director and the Finance & Admin Director","in_review"],["Action agreed","approved"],["Closed","completed"]],
@@ -2045,7 +2049,7 @@ document.addEventListener("click",e=>{
   const gm=e.target.closest("[data-gomod]");
   if(gm){
     const mod=gm.dataset.gomod;
-    const DEF={projects:[["Project cycle"],"Projects"],proposals:[["Proposal cycle"],"Proposals & BD"],procurement:[["Procurement"],"Procurement & third party"],admin:[["Events & logistics","Everyday"],"Admin & logistics"],hr:[["HR — people","Internships"],"HR & recruitment"],communications:[["Communications"],"Communications"]}[mod];
+    const DEF={projects:[["Project cycle"],"Projects"],proposals:[["Proposal cycle"],"Proposals & BD"],procurement:[["Procurement"],"Procurement & third party"],admin:[["Events & logistics","Everyday"],"Admin & logistics"],hr:[["HR — people","Internships"],"People and Culture"],communications:[["Communications"],"Communications"]}[mod];
     if(!DEF)return;
     const [WANT,LABEL]=DEF;
     const b2=document.querySelector('#tabs [data-view="new"]');
@@ -2057,6 +2061,7 @@ document.addEventListener("click",e=>{
         <b style="font-size:16px">${LABEL}</b>
         ${mod==="projects"?`<button type="button" class="btn small" data-goview="projects" style="border-color:var(--fresh)">My projects — open the database</button>`:""}
         ${mod==="proposals"?(typeof canBD==="function"&&canBD()?`<button type="button" class="btn small" data-goview="bd" style="border-color:var(--fresh)">BD pipeline — open the tracker</button>`:`<a class="btn small" href="${PROPOSALS_URL}" target="_blank" rel="noopener" style="border-color:var(--fresh)">Proposals database ↗</a>`):""}
+        ${mod==="hr"?`<button type="button" class="btn small" data-goview="myhr" style="border-color:var(--fresh)">My HR — profile, attendance &amp; documents</button>`:""}
         <button type="button" class="btn small" data-modall>Show all forms</button></div>`);
       ch.querySelectorAll(".module").forEach(m=>{
         const h=m.querySelector("h2");const t2=h?h.textContent:"";
@@ -3811,6 +3816,15 @@ async function doAction(id,act){
     if(r.type==="bdregister"){
       const bi=$("bdrpr-"+id);
       if(bi&&bi.value.trim())patch.fields={...(r.fields||{}),prcode:bi.value.trim()};
+      if(["approved","completed"].includes(newStatus)){
+        const fd=patch.fields||r.fields||{};
+        const nm=(fd.oppname||"").trim();
+        if(nm&&!bdopps.some(o=>(o.name||"").toLowerCase()===nm.toLowerCase())){
+          const refc=(fd.prcode||"").trim()||("OP-"+(1+Math.max(0,...bdopps.map(o=>parseInt((o.ref||"").replace("OP-",""))||0))));
+          try{await supa.from("bd_opportunities").insert({ref:refc,name:nm,donor:fd.donor||null,country:fd.country||null,
+            closing_date:fd.closing||null,status:"In preparation",created_by:me.id});}catch(_){}
+        }
+      }
     }
     if(r.type==="newproject"&&newStatus==="approved"&&isOps()){
       const fd=r.fields||{};
@@ -3859,7 +3873,7 @@ const selp=(id,l,opts)=>`<label class="f">${l}<select id="${id}">${opts.map(o=>`
 const pplOpts=()=>people.filter(isActive).map(p=>[p.id,p.name]);
 function renderDbForms(){
   const addPanel=$("proj-form").closest(".panel");
-  const canAdd=me&&(isOps()||me.id==="tala.zakaria"||me.id==="maysoon.salem");
+  const canAdd=false; // projects are opened only through the New project form (Tala / Maysoon)
   if(addPanel)addPanel.hidden=!canAdd;
   if(!canAdd){return;}
   $("proj-form").innerHTML=inp("pj-code","Project code (empty = next in line, e.g. 26-48)")+inp("pj-name","Project name *")+inp("pj-client","Client")
