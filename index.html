@@ -669,12 +669,13 @@ button,.btn,nav.tabs button,.dbbar button,.dbbar a.extdb,.side button,.side a.ex
         <span class="finh" id="ts-totals" style="margin:0"></span><button type="button" class="btn small" id="ts-dl" style="margin-left:auto">⬇ Export</button>
       </div>
       <div class="actions" id="ts-addrow">
-        <select id="ts-cat" style="width:auto"><option>Project</option><option>Proposal</option><option>General activity</option></select>
+        <select id="ts-cat" style="width:auto"><option>Project</option><option>Proposal</option><option>Unbillable work</option></select>
         <select id="ts-item" style="flex:2 1 240px;width:auto"></select>
         <input id="ts-prop" placeholder="Proposal code — e.g. PR26-12" style="flex:1 1 150px;display:none">
         <button type="button" class="btn small primary" id="ts-add">+ Add column</button>
         <span class="err" id="ts-err" hidden></span>
       </div>
+      <p class="mailnote" style="margin:4px 0 6px">Each entry has a <b>note box right under the hours</b> — it appears once hours are entered, and the notes come out in the Excel export.</p>
       <div class="tbl" id="ts-list"></div>
       <div class="formfoot"><button type="button" class="btn primary" id="ts-send">Sign &amp; send to my supervisor</button>
         <span class="meta" id="ts-sendnote"></span></div></div>
@@ -3905,8 +3906,8 @@ function renderDbForms(){
     const cat=cEl.value;const m=tsMonth();
     let item="",code="";
     if(cat==="Project"){code=$("ts-item").value;const p=projects.find(x=>x.code===code);item=p?p.name:"";if(!code){err.textContent="Pick a project.";err.hidden=false;return;}}
-    else if(cat==="Proposal"){code=$("ts-prop").value.trim();item="Proposal "+code;if(!code){err.textContent="Enter the proposal code (e.g. PR-26-012).";err.hidden=false;return;}}
-    else {code=$("ts-item").value;const g=TS_GEN.find(x=>x[0]===code);item=g?g[1]:"";if(!code){err.textContent="Pick a general activity.";err.hidden=false;return;}}
+    else if(cat==="Proposal"){code=$("ts-item").value;const o=bdopps.find(x=>x.ref===code);item=o?o.name:("Proposal "+code);if(!code){err.textContent="Pick a proposal from the pipeline.";err.hidden=false;return;}}
+    else {code=$("ts-item").value;const g=TS_GEN.find(x=>x[0]===code);item=g?g[1]:"";if(!code){err.textContent="Pick an activity.";err.hidden=false;return;}}
     if(tsents.some(x=>x.person_id===me.id&&x.month===m&&x.locked)){err.textContent="This month was already signed and sent — it is locked.";err.hidden=false;return;}
     const key=cat+"|"+code;
     if(!window.tsExtra)window.tsExtra={};
@@ -3920,6 +3921,17 @@ function renderDbForms(){
     const m=tsMonth();const cols=window.tsGridCols||[];const c=cols[+x.dataset.tscolx];if(!c)return;
     if(window.tsExtra&&window.tsExtra[m])window.tsExtra[m]=window.tsExtra[m].filter(e2=>e2.key!==c.key);
     renderTS();
+  });
+  $("ts-list").addEventListener("change",async e=>{
+    const ni=e.target.closest("[data-tsnote]");if(!ni)return;
+    const [k,ds]=ni.dataset.tsnote.split("|");
+    const c=(window.tsGridCols||[])[+k];if(!c)return;
+    const ent=tsents.find(x=>x.person_id===me.id&&x.work_date===ds&&x.category===c.category&&(x.code||"")===(c.code||""));
+    if(!ent)return;
+    const nn=ni.value.trim();
+    const {error}=await supa.from("timesheet_entries").update({note:nn||null}).eq("id",ent.id);
+    if(error){const er=$("ts-err");er.textContent="Couldn't save the note: "+error.message;er.hidden=false;return;}
+    ent.note=nn||null;
   });
   $("ts-list").addEventListener("change",async e=>{
     const inp=e.target.closest("[data-tscell]");if(!inp)return;
@@ -3957,18 +3969,20 @@ function renderDbForms(){
     const esc2=v=>{v=v==null?"":String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
     const DOW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
     const cols=window.tsGridCols||[];
-    const cellMap={};mine.forEach(x=>{const k=x.category+"|"+(x.code||"");cellMap[k+"|"+x.work_date]=(cellMap[k+"|"+x.work_date]||0)+(+x.hours||0);});
-    const rows=[["EcoConsult Workflow Portal — Timesheet",me.name,m],[],["Day","Date",...cols.map(c=>c.code||c.category),"Total","Status"]];
+    const cellMap={};const noteMap={};mine.forEach(x=>{const k=x.category+"|"+(x.code||"");cellMap[k+"|"+x.work_date]=(cellMap[k+"|"+x.work_date]||0)+(+x.hours||0);if(x.note)noteMap[k+"|"+x.work_date]=x.note;});
+    const lvm=tsLeaveMap(m).leaveMap;
+    const xrows=[["EcoConsult Workflow Portal — Timesheet",me.name,m],[],["Day","Date",...cols.map(c=>c.code||c.category),"Leave","Total","Status","Notes"]];
     let tot=0;
     for(let d=1;d<=dim;d++){
       const ds=m+"-"+String(d).padStart(2,"0");const dow=new Date(y,mo-1,d).getDay();
-      const logged=mine.filter(x=>x.work_date===ds).reduce((t,x)=>t+(+x.hours||0),0);tot+=logged;
+      const lv=lvm[ds]||0;
+      const logged=mine.filter(x=>x.work_date===ds).reduce((t,x)=>t+(+x.hours||0),0)+lv;tot+=logged;
       const stat=(dow===5||dow===6)?"Weekend":ds>todayStr()?"":logged===0?"Missing":logged<8?"Under":logged>8?"Over":"OK";
-      rows.push([DOW[dow],ds,...cols.map(c=>cellMap[c.key+"|"+ds]||""),logged||"",stat]);
+      xrows.push([DOW[dow],ds,...cols.map(c=>cellMap[c.key+"|"+ds]||""),lv||"",logged||"",stat,cols.map(c=>noteMap[c.key+"|"+ds]?(c.code||c.category)+": "+noteMap[c.key+"|"+ds]:"").filter(Boolean).join(" · ")]);
     }
-    rows.push(["","Monthly total",...cols.map(c=>mine.filter(x=>x.category+"|"+(x.code||"")===c.key).reduce((t,x)=>t+(+x.hours||0),0)),tot,""]);
-    rows.push([]);rows.push(["","Columns:",...cols.map(c=>c.item||c.code)]);
-    const csv="\ufeff"+rows.map(r=>r.map(esc2).join(",")).join("\r\n");
+    xrows.push(["","Monthly total",...cols.map(c=>mine.filter(x=>x.category+"|"+(x.code||"")===c.key).reduce((t,x)=>t+(+x.hours||0),0)),Object.values(lvm).reduce((t,v)=>t+v,0)||"",tot,""]);
+    xrows.push([]);xrows.push(["","Columns:",...cols.map(c=>c.item||c.code)]);
+    const csv="\ufeff"+xrows.map(r=>r.map(esc2).join(",")).join("\r\n");
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
     a.download="ECO-timesheet-"+me.id+"-"+m+".csv";
@@ -4745,18 +4759,42 @@ function dlCsv(name,rows2){
   const blob=new Blob(["\ufeff"+rows2.map(r2=>r2.map(csvEsc).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
-const TS_GEN=[["GEN-EVT","Events (attending or organising)"],["GEN-WRK","Workshops (attending or organising)"],["GEN-TRN-A","Training (attending)"],["GEN-TRN-D","Training (delivering or facilitating)"],["GEN-MTG","Internal meetings"],["GEN-BD","Business development (not linked to a proposal)"],["GEN-KNW","Knowledge sharing and capacity building"],["GEN-ADM","Administration and reporting"],["GEN-OTH","Other general activity (describe in Notes)"],["LV-ANN","Annual leave"],["LV-SICK","Sick leave"],["LV-HOL","Public holiday"]];
+const TS_GEN=[["UB-TRN","Training and self development"],["UB-WEV","Workshops and events"],["UB-BD","Business development and opportunities"],["UB-RES","General research"],["UB-INI","Initiatives and capacity building"],["UB-MTG","Staff meetings"],["UB-ORI","Orientation and handover"],["UB-OTH","Other (describe in Notes)"]];
+const codeAsc=(a,b)=>{const pa=/^(\d{2})-(\d+)/.exec(a.code||"")||[0,99,9999],pb=/^(\d{2})-(\d+)/.exec(b.code||"")||[0,99,9999];return (+pa[1]-+pb[1])||(+pa[2]-+pb[2]);};
+const TS_BD_ACTIVE=["Considering the opportunity","Go / No-Go","In preparation","Review & Pricing"];
 function tsFillItems(){
   const cat=$("ts-cat").value,sel=$("ts-item"),pr=$("ts-prop");
-  pr.style.display=cat==="Proposal"?"":"none";
-  sel.style.display=cat==="Proposal"?"none":"";
+  pr.style.display="none";
+  sel.style.display="";
   if(cat==="Project"){
-    let mine=projects.filter(p=>p.status==="ongoing"&&(p.pm_id===me.id||pteam.some(t=>t.project_id===p.id&&t.person_id===me.id)));
-    if(!mine.length)mine=projects.filter(p=>p.status==="ongoing"&&(!me.dept||!p.department||p.department===me.dept||me.dept==="Finance & Admin"||me.dept==="Management"));
-    sel.innerHTML='<option value="">— project —</option>'+mine.map(p=>`<option value="${esc(p.code||"")}">${esc(p.code||"")} — ${esc(p.name.slice(0,60))}</option>`).join("");
-  }else if(cat==="General activity"){
+    const ong=projects.filter(p=>p.status==="ongoing"&&p.code).sort(codeAsc);
+    sel.innerHTML='<option value="">— project —</option>'+ong.map(p=>`<option value="${esc(p.code||"")}">${esc(p.code||"")} — ${esc(p.name.slice(0,60))}</option>`).join("");
+  }else if(cat==="Proposal"){
+    const act=bdopps.filter(o=>TS_BD_ACTIVE.includes(o.status)&&o.ref).sort((a,b)=>String(b.ref).localeCompare(String(a.ref),undefined,{numeric:true}));
+    sel.innerHTML='<option value="">— proposal —</option>'+act.map(o=>`<option value="${esc(o.ref)}">${esc(o.ref)} — ${esc((o.name||"").slice(0,60))}</option>`).join("");
+  }else{
     sel.innerHTML='<option value="">— activity —</option>'+TS_GEN.map(([c,l])=>`<option value="${c}">${c} — ${l}</option>`).join("");
   }
+}
+function tsLeaveMap(m){
+  const leaveMap={},leaveLbl={};
+  rows.filter(r=>r.type==="leave"&&r.person_id===me.id&&["approved","completed"].includes(r.status)).forEach(r=>{
+    const f=r.fields||{};
+    if(f.dateFrom&&f.dateTo){
+      const d0=new Date(f.dateFrom),d1=new Date(f.dateTo);
+      for(let dd=new Date(d0);dd<=d1;dd.setDate(dd.getDate()+1)){
+        const ds=dd.toISOString().slice(0,10);
+        if(ds.slice(0,7)!==m)continue;
+        const dw=dd.getDay();if(dw===5||dw===6)continue;
+        leaveMap[ds]=8;leaveLbl[ds]=f.vacType||"Leave";
+      }
+    }else if(f.lvDate&&String(f.lvDate).slice(0,7)===m&&f.timeFrom&&f.timeTo){
+      const mins=((+f.timeTo.slice(0,2))*60+(+f.timeTo.slice(3,5)))-((+f.timeFrom.slice(0,2))*60+(+f.timeFrom.slice(3,5)));
+      const hrs=Math.max(0,Math.round(mins/30)/2);
+      if(hrs){leaveMap[f.lvDate]=(leaveMap[f.lvDate]||0)+hrs;leaveLbl[f.lvDate]=f.lvType||"Hourly leave";}
+    }
+  });
+  return {leaveMap,leaveLbl};
 }
 function tsMonth(){return $("ts-month").value||new Date().toISOString().slice(0,7);}
 function tsMonthRec(pid,m){return tsmonths.find(x=>x.person_id===pid&&x.month===m)||null;}
@@ -4776,7 +4814,9 @@ function renderTS(){
   mine.forEach(x=>{const k=x.category+"|"+(x.code||"");if(!seen.has(k)){seen.add(k);cols.push({key:k,category:x.category,code:x.code||"",item:x.item||""});}});
   extra.forEach(c=>{if(!seen.has(c.key)){seen.add(c.key);cols.push(c);}});
   window.tsGridCols=cols;
-  const tot=mine.reduce((t,x)=>t+(+x.hours||0),0);
+  const {leaveMap,leaveLbl}=tsLeaveMap(m);
+  const leaveTot=Object.values(leaveMap).reduce((t,v)=>t+v,0);
+  const tot=mine.reduce((t,x)=>t+(+x.hours||0),0)+leaveTot;
   const [y,mo]=m.split("-").map(Number);
   const dim=new Date(y,mo,0).getDate();
   const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -4787,23 +4827,30 @@ function renderTS(){
     const ds=m+"-"+String(d).padStart(2,"0");const dow=new Date(y,mo-1,d).getDay();
     const wk=dow===5||dow===6;
     if(!wk&&ds<=todayStr())expected+=8;
-    const dayTot=mine.filter(x=>x.work_date===ds).reduce((t,x)=>t+(+x.hours||0),0);
+    const lv=leaveMap[ds]||0;
+    const dayTot=mine.filter(x=>x.work_date===ds).reduce((t,x)=>t+(+x.hours||0),0)+lv;
     const stc=wk?"":ds>todayStr()||dayTot===0?"":dayTot<8?"color:var(--warn)":dayTot>8?"color:var(--info)":"color:var(--ok)";
     body+=`<tr${wk?' class="wkend"':''}><td>${DOW[dow]}</td><td style="text-align:left">${String(d).padStart(2,"0")}/${String(mo).padStart(2,"0")}/${y}</td>`+
       cols.map((c,k)=>{const v=cellMap[c.key+"|"+ds];
-        return `<td>${locked?(v||"—"):`<input type="number" step="0.5" min="0" max="24" value="${v||""}" data-tscell="${k}|${ds}">`}</td>`;}).join("")+
+        const nt=(tsents.find(x=>x.person_id===me.id&&x.work_date===ds&&x.category===c.category&&(x.code||"")===(c.code||"")&&x.note)||{}).note||"";
+        return `<td style="position:relative"${nt?` title="${esc(nt)}"`:""}>${locked
+          ?`${v||"—"}${nt?`<div style="font-size:10px;color:#B45309;line-height:1.25;max-width:120px;margin:1px auto 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nt)}</div>`:""}`
+          :`<input type="number" step="0.5" min="0" max="24" value="${v||""}" data-tscell="${k}|${ds}">
+             <input type="text" value="${esc(nt)}" placeholder="note…" data-tsnote="${k}|${ds}" maxlength="200" style="display:${v?"block":"none"};width:100%;min-width:70px;margin-top:2px;padding:1px 4px;font-size:10.5px;color:#B45309;border:1px dashed var(--line);border-radius:4px;background:transparent">`}
+        </td>`;}).join("")+
       (cols.length?"":`<td style="color:var(--muted)">— add a column to start logging —</td>`)+
+      `<td style="color:var(--muted);font-size:11px"${lv?` title="${esc(leaveLbl[ds]||"Leave")} — synced from your approved leave request"`:""}>${lv?lv+"h · "+esc((leaveLbl[ds]||"Leave").slice(0,14)):"—"}</td>`+
       `<td class="tstot" style="${stc}">${dayTot||"—"}</td></tr>`;
   }
   const colTot=cols.map(c=>mine.filter(x=>x.category+"|"+(x.code||"")===c.key).reduce((t,x)=>t+(+x.hours||0),0));
   const stc2=rec?TSM_LABEL[rec.status]||[rec.status,"st-chip"]:null;
-  $("ts-totals").innerHTML=`<span>Logged: <b>${tot}</b> h</span><span>Expected so far: <b>${expected}</b> h</span><span>Difference: <b>${tot-expected}</b> h</span>${stc2?`<span class="chip ${stc2[1]}">${stc2[0]}</span>`:'<span class="chip st-chip">draft</span>'}`;
+  $("ts-totals").innerHTML=`<span>Logged: <b>${tot}</b> h${leaveTot?` (incl. <b>${leaveTot}</b> h leave, synced)`:""}</span><span>Expected so far: <b>${expected}</b> h</span><span>Difference: <b>${tot-expected}</b> h</span>${stc2?`<span class="chip ${stc2[1]}">${stc2[0]}</span>`:'<span class="chip st-chip">draft</span>'}`;
   const rb=$("ts-returned");
   if(rb){rb.hidden=!(rec&&rec.status==="returned");
     if(rec&&rec.status==="returned")rb.innerHTML=`<b>Returned for correction:</b> ${esc(rec.note||"see your approver")} — fix the hours below and press <b>Sign &amp; resubmit</b>.`;}
   $("ts-list").innerHTML=`<table class="tsgrid"><thead><tr><th>Day</th><th style="text-align:left">Date</th>`+
     cols.map((c,k)=>`<th title="${esc(c.item||c.code)}">${esc(c.code||c.category)}${locked||colTot[k]>0?"":`<span class="colx" data-tscolx="${k}" title="Remove empty column">✕</span>`}</th>`).join("")+
-    (cols.length?"":"<th>&nbsp;</th>")+`<th>Total</th></tr></thead><tbody>${body}</tbody>
+    (cols.length?"":"<th>&nbsp;</th>")+`<th title="Synced automatically from your approved leave requests — no manual entry">Leave</th><th>Total</th></tr></thead><tbody>${body}</tbody>
     <tfoot><tr><td></td><td style="text-align:left">Monthly total</td>${cols.map((c,k)=>`<td>${colTot[k]||"—"}</td>`).join("")}${cols.length?"":"<td></td>"}<td>${tot||"—"}</td></tr></tfoot></table>`;
   $("ts-send").disabled=locked||!mine.length;
   $("ts-send").textContent=rec&&rec.status==="returned"?"Sign & resubmit to my supervisor":"Sign & send to my supervisor";
